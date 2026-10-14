@@ -1,0 +1,53 @@
+;; Seletor de wallpaper — painel flutuante à esquerda (SUPER + CTRL + W).
+;; Os dados vêm de ~/.config/hypr/scripts/wallpaper.sh listar (scripts/papeis.sh atualiza).
+
+(defvar papeis '{"total":0,"monitores":[],"linhas":[]}')
+(defvar papeis-alvo "ambos")   ; "ambos" ou o nome do monitor (HDMI-A-1, eDP-1…)
+
+(defwindow papeis
+  :monitor 0
+  :geometry (geometry :x "16px" :y "8px" :width "418px" :anchor "top left")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "eww-papeis"
+  (papeis))
+
+(defwidget papeis []
+  (box :class "papeis" :orientation "v" :space-evenly false
+
+    ;; Título
+    (box :class "papeis-topo" :space-evenly false
+      (label :class "papeis-titulo" :halign "start" :hexpand true :text "Papel de parede")
+      (label :class "papeis-total" :halign "end" :text "${papeis.total < 10 ? '0' : ''}${papeis.total}"))
+
+    ;; Alvo: ambos ou um monitor
+    (box :class "papeis-alvos" :spacing 8 :space-evenly false
+      (button :class "papeis-alvo ${papeis-alvo == 'ambos' ? 'ativo' : ''}"
+              :onclick "eww update papeis-alvo=ambos" "AMBOS")
+      (for m in {papeis.monitores}
+        (button :class "papeis-alvo ${papeis-alvo == m.nome ? 'ativo' : ''}"
+                :onclick "eww update papeis-alvo=${m.nome}" {m.rotulo})))
+
+    ;; Miniaturas, duas por linha
+    (scroll :class "papeis-rolagem" :vscroll true :hscroll false
+            :height {arraylength(papeis.linhas) >= 3 ? 470 : arraylength(papeis.linhas) * 157}
+      (box :orientation "v" :spacing 16 :space-evenly false
+        (for linha in {papeis.linhas}
+          (box :spacing 12 :space-evenly false
+            (for p in linha
+              (button :class "papel ${p.ativo[papeis-alvo] ? 'ativo' : ''}"
+                      :tooltip {p.usado != "" ? "Em uso: ${p.usado}" : "Aplicar"}
+                      :onclick "~/.config/eww/scripts/papeis.sh aplicar '${p.nome}' '${papeis-alvo}'"
+                (box :orientation "v" :space-evenly false
+                  (box :class "papel-mini" :style "background-image: url('${p.miniatura}');")
+                  (box :class "papel-legenda" :space-evenly false
+                    (label :class "papel-idx" :text {p.idx})
+                    (label :class "papel-nome" :halign "start" :hexpand true :limit-width 12 :text {p.rotulo}))
+                  (label :class "papel-uso" :halign "start" :limit-width 22
+                         :text {p.usado != "" ? p.usado : " "}))))))))
+
+    ;; Rodapé
+    (box :class "papeis-rodape" :space-evenly false
+      (button :class "papeis-sortear" :onclick "~/.config/eww/scripts/papeis.sh sortear" "SORTEAR")
+      (label :class "papeis-dica" :halign "end" :hexpand true :text "~/Pictures/Wallpapers"))))

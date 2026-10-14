@@ -28,7 +28,6 @@ ln -sfn "cores-$novo.css"   ~/.config/wofi/cores.css
 ln -sfn "cores-$novo"       ~/.config/mako/cores
 ln -sfn "_cores-$novo.scss" ~/.config/eww/_cores.scss
 ln -sfn "cores-$novo.css"   ~/.config/gtk-4.0/cores.css
-ln -sfn "hyprpaper-$novo.conf" ~/.config/hypr/hyprpaper.conf
 
 # GTK3 (troca ao vivo) e preferência do sistema (navegadores, GTK4)
 if [ "$novo" = escuro ]; then
@@ -44,11 +43,9 @@ if [ -d ~/.local/share/icons/AF ]; then
     gsettings set org.gnome.desktop.interface icon-theme "$icones"
 fi
 
-# Wallpaper ao vivo, antes das recargas (o link acima vale para os próximos logins)
-fundo=$([ "$novo" = escuro ] && echo carvao || echo argila)
-w=~/.local/share/af-identidade/wallpapers
-hyprctl hyprpaper wallpaper "HDMI-A-1,$w/af-$fundo-2560x1080.png" >/dev/null
-hyprctl hyprpaper wallpaper "eDP-1,$w/af-$fundo-1920x1080.png" >/dev/null
+# Wallpaper: o conjunto escolhido em cada monitor, na variante do tema novo
+# (também regrava hyprpaper.conf para os próximos logins)
+~/.config/hypr/scripts/wallpaper.sh aplicar
 
 # Recarregar
 pkill -SIGUSR2 -x waybar

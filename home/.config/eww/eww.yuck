@@ -129,3 +129,6 @@
     (scale :class "faixa" :hexpand true :min 0 :max 101 :round-digits 0
            :value valor :onchange cmd)
     (label :class "valor" :xalign 1 :width 40 :text valor)))
+
+;; Seletor de wallpaper
+(include "./papeis.yuck")

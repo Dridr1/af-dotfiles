@@ -27,7 +27,8 @@ Programas usados: `hyprland` (config em Lua), `papirus-icon-theme`, `hyprpaper`,
 | `.config/kitty/`, `.config/fastfetch/` | Terminal |
 | `.config/gtk-3.0/settings.ini`, `.config/gtk-4.0/` | GTK |
 | `.local/share/themes/AF`, `AF-escuro` | Tema GTK3 (regras em `AF/gtk-3.0/base.css`) |
-| `.local/share/af-identidade/` | Emblema, ícones, fundos e wallpapers da marca |
+| `.local/share/af-identidade/` | Emblema, ícones e fundos da marca |
+| `Pictures/Wallpapers/` | Wallpapers (um conjunto por pasta) |
 | `.local/share/fonts/space/` | Space Grotesk e Space Mono (OFL) |
 | `.zshrc`, `.zshenv` | Prompt e PATH |
 
@@ -35,11 +36,17 @@ Programas usados: `hyprland` (config em Lua), `papirus-icon-theme`, `hyprpaper`,
 
 `gerar-icones.sh` monta os temas de ícones **AF** e **AF-escuro** em `~/.local/share/icons` a partir do Papirus instalado: só as pastas são recoloridas (frente argila, aba argila escura, símbolos carvão); o resto vem do Papirus / Papirus-Dark. Os temas gerados ficam fora do git. Rode de novo depois de atualizar o Papirus.
 
+## Wallpapers
+
+Ficam em `~/Pictures/Wallpapers`. Cada conjunto é uma pasta com até quatro variantes — `claro-ultrawide`, `claro-16x9`, `escuro-ultrawide`, `escuro-16x9` (png, jpg ou webp); faltando uma, usa a mais próxima. Imagens soltas na pasta também valem, iguais em todos os casos.
+
+Cada monitor recebe a variante da sua proporção (ultrawide acima de 2:1) e do tema atual; trocar o tema troca a variante. `SUPER + CTRL + W` abre o seletor (painel à esquerda: AMBOS / LG / NOTEBOOK, miniaturas, sortear); `SUPER + SHIFT + W` sorteia. Por linha de comando: `home/.config/hypr/scripts/wallpaper.sh [aplicar|definir <conjunto> [ambos|<monitor>]|aleatorio|listar]`. A escolha fica em `~/.config/af-tema/wallpaper/` e o `hyprpaper.conf` é gerado (fora do git).
+
 ## Tema claro / escuro
 
 `home/.config/hypr/scripts/tema.sh [toggle|claro|escuro]` — também pelo sol/lua da barra, pelo bloco "Modo escuro" da central ou `SUPER + SHIFT + M`.
 
-Cada componente lê as cores de um link (`cores.css`, `cores`, `_cores.scss`, `hyprpaper.conf`) que aponta para a versão `-claro` ou `-escuro`. Esses links ficam fora do git. Para mudar uma cor, edite os arquivos `cores-claro` / `cores-escuro`.
+Cada componente lê as cores de um link (`cores.css`, `cores`, `_cores.scss`) que aponta para a versão `-claro` ou `-escuro`. Esses links ficam fora do git. Para mudar uma cor, edite os arquivos `cores-claro` / `cores-escuro`.
 
 ## Tela de login (sistema)
 

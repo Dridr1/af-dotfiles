@@ -22,6 +22,7 @@ ITENS=(
     .local/share/themes/AF-escuro
     .local/share/af-identidade
     .local/share/fonts/space
+    Pictures/Wallpapers
     .zshrc
     .zshenv
 )
@@ -55,7 +56,10 @@ ligar "cores-$tema.css"       "$c/wofi/cores.css"
 ligar "cores-$tema"           "$c/mako/cores"
 ligar "_cores-$tema.scss"     "$c/eww/_cores.scss"
 ligar "cores-$tema.css"       "$c/gtk-4.0/cores.css"
-ligar "hyprpaper-$tema.conf"  "$c/hypr/hyprpaper.conf"
+# hyprpaper.conf é gerado pelo seletor de wallpaper; numa instalação nova, começa
+# com o conjunto "emblema" claro em todos os monitores
+[ -f "$c/hypr/hyprpaper.conf" ] || printf 'wallpaper {\n    monitor =\n    path = %s\n    fit_mode = cover\n}\n\nsplash = false\n' \
+    "$HOME/Pictures/Wallpapers/emblema/$tema-16x9.png" > "$c/hypr/hyprpaper.conf"
 
 # Fontes e GTK
 fc-cache -f "$HOME/.local/share/fonts" >/dev/null 2>&1 || true

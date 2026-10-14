@@ -350,6 +350,8 @@ hl.bind(mainMod .. " + ALT + S",  hl.dsp.exec_cmd(scripts .. "/screenshot.sh --i
 hl.bind(mainMod .. " + CTRL + P", hl.dsp.exec_cmd("~/.config/waybar/scripts/sessao.sh"), { description = "Menu de sessão" })
 hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd("~/.config/eww/scripts/central.sh"), { description = "Central de controle" })
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(scripts .. "/tema.sh toggle"), { description = "Alternar tema claro / escuro" })
+hl.bind(mainMod .. " + CTRL + W",  hl.dsp.exec_cmd("~/.config/eww/scripts/papeis.sh"), { description = "Seletor de wallpaper" })
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(scripts .. "/wallpaper.sh aleatorio"), { description = "Sortear wallpaper" })
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd("loginctl lock-session"), { description = "Bloquear a tela" })
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("pkill -x waybar; waybar"), { description = "Recarregar a barra" })
 hl.bind(mainMod .. " + CTRL + B",  hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"),   { description = "Mostrar/ocultar a barra" })

@@ -1,0 +1,66 @@
+// Seletor de wallpaper — mesmo bloco da central: contorno 3 px, sombra sólida 8 px
+
+.papeis {
+  background-color: $bg;
+  border: 3px solid $borda;
+  box-shadow: 8px 8px 0 0 $sombra;
+  margin: 0 8px 8px 0;
+  padding: 24px;
+}
+
+.papeis-topo { margin-bottom: 16px; }
+.papeis-titulo { font-size: 20px; font-weight: 600; }
+.papeis-total { font-family: "Space Mono", monospace; font-size: 12px; }
+
+// Alvo: AMBOS / LG / NOTEBOOK
+.papeis-alvos { margin-bottom: 20px; }
+.papeis-alvo {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  padding: 6px 12px;
+  border: 2px solid $borda;
+}
+.papeis-alvo:hover { background-color: $superficie; }
+.papeis-alvo.ativo, .papeis-alvo.ativo:hover { background-color: $inv-bg; }
+.papeis-alvo.ativo label { color: $inv-fg; }
+
+// Miniaturas 168 × 95
+.papel { padding: 0; }
+.papel-mini {
+  min-width: 164px;
+  min-height: 91px;
+  border: 2px solid $borda;
+  background-size: cover;
+  background-position: center;
+}
+.papel:hover .papel-mini { border-color: $terracota; }
+.papel.ativo .papel-mini {
+  border-color: $borda;
+  box-shadow: 4px 4px 0 0 $terracota;
+}
+.papel-legenda { margin-top: 10px; }
+.papel-idx {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  margin-right: 8px;
+}
+.papel-nome { font-size: 14px; font-weight: 600; }
+.papel-uso {
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  color: $terracota;
+}
+
+.papeis-rodape {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 2px solid $regra;
+}
+.papeis-sortear {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  padding: 6px 12px;
+  border: 2px solid $borda;
+}
+.papeis-sortear:hover { background-color: $superficie; }
+.papeis-dica { font-family: "Space Mono", monospace; font-size: 10px; }
