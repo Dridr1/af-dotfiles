@@ -27,15 +27,18 @@
                 :height {notificacoes.total == 0 ? 160 : (notificacoes.total >= 5 ? 440 : notificacoes.total * 92)}
         (box :orientation "v" :space-evenly false
           (for n in {notificacoes.itens}
-            (box :class "notif-item" :space-evenly false
-              (label :class "notif-idx" :valign "start" :width 40 :xalign 0 :text {n.idx})
-              (box :orientation "v" :hexpand true :space-evenly false
-                (box :space-evenly false
-                  (label :class "notif-app" :halign "start" :hexpand true :limit-width 24 :text {n.app})
-                  (label :class "notif-quando" :halign "end" :text {n.quando}))
-                (label :class "notif-texto" :halign "start" :xalign 0 :wrap true :truncate false :text {n.texto}))
-              (button :class "notif-dispensar" :valign "start" :tooltip "Dispensar"
-                      :onclick "~/.config/eww/scripts/notificacoes.sh dispensar ${n.n}" "×")))
+            ;; clicar leva à origem (ação padrão ou janela do app); × só dispensa
+            (eventbox :class "notif-item" :cursor "pointer"
+                      :onclick "~/.config/eww/scripts/notificacoes.sh abrir ${n.n}"
+              (box :space-evenly false
+                (label :class "notif-idx" :valign "start" :width 40 :xalign 0 :text {n.idx})
+                (box :orientation "v" :hexpand true :space-evenly false
+                  (box :space-evenly false
+                    (label :class "notif-app" :halign "start" :hexpand true :limit-width 24 :text {n.app})
+                    (label :class "notif-quando" :halign "end" :text {n.quando}))
+                  (label :class "notif-texto" :halign "start" :xalign 0 :wrap true :truncate false :text {n.texto}))
+                (button :class "notif-dispensar" :valign "start" :tooltip "Dispensar"
+                        :onclick "~/.config/eww/scripts/notificacoes.sh dispensar ${n.n}" "×"))))
           (label :class "notif-vazio" :visible {notificacoes.total == 0} :vexpand true
                  :text "Nada por aqui."))))
 
