@@ -4,6 +4,7 @@
 # Pasta: ~/Pictures/Wallpapers
 #   <conjunto>/claro-ultrawide.png  claro-16x9.png  escuro-ultrawide.png  escuro-16x9.png
 #   (faltando uma variante, usa a mais próxima) ou imagens soltas, iguais em tudo.
+#   Opcional: <conjunto>/rotulo com o nome exibido no seletor (ex.: PS1).
 #
 #   wallpaper.sh aplicar                 aplica o conjunto escolhido de cada monitor
 #   wallpaper.sh definir <conj> [alvo]   alvo: ambos (padrão) ou o nome do monitor
@@ -36,7 +37,7 @@ arquivo() {
                 [ -f "$pasta/$c/$cand.$ext" ] && { echo "$pasta/$c/$cand.$ext"; return; }
             done
         done
-        find -L "$pasta/$c" -maxdepth 1 -type f | sort | head -1
+        find -L "$pasta/$c" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) | sort | head -1
     else
         find -L "$pasta" -maxdepth 1 -type f -name "$c.*" | head -1
     fi
@@ -101,10 +102,11 @@ listar() {
         mini=$(miniatura "$c" "$t")
         usado=$(jq -c --arg c "$c" '[.[] | .nome]' <<<"$mons" | jq -r '.[]' | while read -r m; do
             if [ "$(escolhido "$m")" = "$c" ]; then echo "$m"; fi; done | jq -R . | jq -sc .)
-        json=$(jq -c --arg c "$c" --arg mini "$mini" --argjson usado "$usado" --argjson mons "$mons" \
+        rot=$(cat "$pasta/$c/rotulo" 2>/dev/null || true)
+        json=$(jq -c --arg c "$c" --arg rot "$rot" --arg mini "$mini" --argjson usado "$usado" --argjson mons "$mons" \
             --arg idx "$(printf '%02d' $i)" '. + [{
                 nome: $c,
-                rotulo: (($c[0:1] | ascii_upcase) + $c[1:]),
+                rotulo: (if $rot != "" then $rot else (($c[0:1] | ascii_upcase) + $c[1:]) end),
                 idx: $idx,
                 miniatura: $mini,
                 usado: ([$mons[] | select(.nome as $n | $usado | index($n)) | .rotulo] | join(" · ")),

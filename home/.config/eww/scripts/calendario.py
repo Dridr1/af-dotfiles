@@ -9,6 +9,7 @@ Os eventos vêm do khal (calendários sincronizados pelo vdirsyncer — ver
 import calendar
 import datetime as dt
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -60,6 +61,29 @@ def eventos(inicio: dt.date, fim: dt.date) -> dict:
     return por_dia
 
 
+def eventos_em_cache(inicio: dt.date, fim: dt.date) -> dict:
+    """Eventos do mês visível, guardados enquanto o painel está aberto.
+
+    O khal leva ~0,3 s; com o cache, clicar num dia é instantâneo. O agenda.sh
+    apaga o cache ao abrir o painel e o calendarios.sh, depois de sincronizar.
+    """
+    pasta = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "af-agenda")
+    arquivo = os.path.join(pasta, f"eventos-{inicio}-{fim}.json")
+    try:
+        with open(arquivo, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        pass
+    ev = eventos(inicio, fim)
+    try:
+        os.makedirs(pasta, exist_ok=True)
+        with open(arquivo, "w", encoding="utf-8") as f:
+            json.dump(ev, f, ensure_ascii=False)
+    except OSError:
+        pass
+    return ev
+
+
 def main() -> None:
     desloc = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] else 0
     hoje = dt.date.today()
@@ -73,7 +97,7 @@ def main() -> None:
 
     # semanas começando na segunda, completas com os dias dos meses vizinhos
     semanas = calendar.Calendar(firstweekday=0).monthdatescalendar(ano, mes)
-    ev = eventos(semanas[0][0], semanas[-1][-1])
+    ev = eventos_em_cache(semanas[0][0], semanas[-1][-1])
     linhas = [[{
         "data": d.isoformat(),
         "n": d.day,

@@ -67,12 +67,12 @@ cat > "$claro/index.theme" <<EOF
 [Icon Theme]
 Name=AF
 Comment=Papirus com pastas na paleta Adriano Fonseca (argila)
-Inherits=Papirus,Adwaita,hicolor
+Inherits=Papirus-Light,Papirus,Adwaita,hicolor
 Directories=$lista
 
 $(secoes)
 EOF
-sed -e 's/^Name=AF$/Name=AF-escuro/' -e 's/^Inherits=Papirus,/Inherits=Papirus-Dark,/' \
+sed -e 's/^Name=AF$/Name=AF-escuro/' -e 's/^Inherits=Papirus-Light,Papirus,/Inherits=Papirus-Dark,Papirus,/' \
     "$claro/index.theme" > "$escuro/index.theme"
 
 gtk-update-icon-cache -q -f -t "$claro" 2>/dev/null || true

@@ -10,7 +10,7 @@
 
     "modules-left": ["custom/emblema", "hyprland/workspaces", "hyprland/window"],
     "modules-center": ["custom/relogio"],
-    "modules-right": ["mpris", "custom/divisor", "pulseaudio", "network", "battery", "tray", "custom/tema", "custom/sessao"],
+    "modules-right": ["mpris", "custom/divisor", "pulseaudio", "battery", "tray", "custom/tema", "custom/sessao"],
 
     // Emblema: abre o lançador de aplicativos
     // (o ícone vem do style.css; dois módulos "image" juntos deixam a barra invisível)
@@ -66,15 +66,6 @@
         "on-click-right": "pavucontrol",
         "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "tooltip": false
-    },
-
-    "network": {
-        "format-wifi": "WI-FI",
-        "format-ethernet": "CABO",
-        "format-disconnected": "OFFLINE",
-        "on-click": "~/.config/eww/scripts/central.sh",
-        "tooltip-format": "{ifname} / {ipaddr}",
-        "tooltip-format-wifi": "{essid} / {signalStrength}%"
     },
 
     "battery": {

@@ -22,14 +22,14 @@
         (label :class "notif-titulo" :halign "start" :hexpand true
                :text "NOTIFICAÇÕES / ${notificacoes.totalfmt}")
         (button :class "notif-limpar" :visible {notificacoes.total > 0}
-                :onclick "~/.config/eww/scripts/notificacoes.sh limpar" "LIMPAR"))
+                :onclick "~/.config/eww/scripts/notificacoes.sh limpar" :timeout "10s" "LIMPAR"))
       (scroll :class "notif-rolagem" :vscroll true :hscroll false
                 :height 336   ; mesma altura da coluna do calendário; rola quando passa disso
         (box :orientation "v" :space-evenly false
           (for n in {notificacoes.itens}
             ;; clicar leva à origem (ação padrão ou janela do app); × só dispensa
             (eventbox :class "notif-clique" :cursor "pointer"
-                      :onclick "~/.config/eww/scripts/notificacoes.sh abrir ${n.n}"
+                      :onclick "~/.config/eww/scripts/notificacoes.sh abrir ${n.n}" :timeout "10s"
               (box :class "notif-item" :space-evenly false
                 (label :class "notif-idx" :valign "start" :width 40 :xalign 0 :text {n.idx})
                 (box :orientation "v" :hexpand true :space-evenly false
@@ -38,7 +38,7 @@
                     (label :class "notif-quando" :halign "end" :text {n.quando}))
                   (label :class "notif-texto" :halign "start" :xalign 0 :truncate false :show-truncated false :text {n.texto}))
                 (button :class "notif-dispensar" :valign "start" :tooltip "Dispensar"
-                        :onclick "~/.config/eww/scripts/notificacoes.sh dispensar ${n.n}" "×"))))
+                        :onclick "~/.config/eww/scripts/notificacoes.sh dispensar ${n.n}" :timeout "10s" "×"))))
           (label :class "notif-vazio" :visible {notificacoes.total == 0} :vexpand true
                  :text "Nada por aqui."))))
 
@@ -48,9 +48,9 @@
         (label :class "cal-titulo" :halign "start" :hexpand true :text {calendario.titulo})
         (box :spacing 4 :space-evenly false
           (button :class "cal-nav" :tooltip "Mês anterior"
-                  :onclick "~/.config/eww/scripts/agenda.sh mes -1" "‹")
+                  :onclick "~/.config/eww/scripts/agenda.sh mes -1" :timeout "10s" "‹")
           (button :class "cal-nav" :tooltip "Próximo mês"
-                  :onclick "~/.config/eww/scripts/agenda.sh mes 1" "›")))
+                  :onclick "~/.config/eww/scripts/agenda.sh mes 1" :timeout "10s" "›")))
       (box :class "cal-semana" :space-evenly true
         (label :text "S") (label :text "T") (label :text "Q") (label :text "Q")
         (label :text "S") (label :text "S") (label :text "D"))
@@ -59,7 +59,7 @@
           (box :spacing 2 :space-evenly true
             (for d in semana
               (button :class "cal-dia ${d.fora ? 'fora' : ''} ${d.hoje ? 'hoje' : ''} ${d.sel ? 'sel' : ''}"
-                      :onclick "~/.config/eww/scripts/agenda.sh dia ${d.data}"
+                      :onclick "~/.config/eww/scripts/agenda.sh dia ${d.data}" :timeout "10s"
                 ;; coluna simples (sem overlay: no GTK3 a camada de cima capturava o clique)
                 (box :orientation "v" :space-evenly false :valign "center"
                   (label :class "cal-n" :text {d.n})

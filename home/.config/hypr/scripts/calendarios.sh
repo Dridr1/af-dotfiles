@@ -94,6 +94,7 @@ EOF
 
 sync() {
     vdirsyncer sync >/dev/null
+    rm -f "${XDG_RUNTIME_DIR:-/tmp}"/af-agenda/eventos-*.json   # cache do painel
     # painel aberto: atualiza o calendário
     if eww active-windows 2>/dev/null | grep -q '^agenda:'; then
         ~/.config/eww/scripts/agenda.sh mes 0 || true

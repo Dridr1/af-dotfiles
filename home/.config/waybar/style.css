@@ -105,15 +105,13 @@ window#waybar.empty #window { padding: 0; }
 /* Lado direito */
 #mpris,
 #pulseaudio,
-#network,
 #battery {
     padding: 0 12px;
     margin: 6px 0;
 }
 
 #mpris:hover,
-#pulseaudio:hover,
-#network:hover {
+#pulseaudio:hover {
     background: @superficie;
 }
 
@@ -131,8 +129,6 @@ window#waybar.empty #window { padding: 0; }
     background: @terracota;
     color: @carvao;
 }
-
-#network.disconnected { color: @terracota; }
 
 #tray { padding: 0 8px; }
 #tray > .needs-attention { background: @terracota; }

@@ -35,6 +35,7 @@ case "${1:-toggle}" in
         $s/central.sh close
         $s/papeis.sh close
         echo 0 > "$dir/desloc"; date +%F > "$dir/sel"
+        rm -f "$dir"/eventos-*.json   # eventos frescos a cada abertura
         eww update notificacoes="$($s/notificacoes.sh listar)"
         calendario
         mon=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .model')   # o eww identifica pelo modelo

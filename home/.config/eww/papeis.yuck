@@ -38,7 +38,7 @@
             (for p in linha
               (button :class "papel ${p.ativo[papeis-alvo] ? 'ativo' : ''}"
                       :tooltip {p.usado != "" ? "Em uso: ${p.usado}" : "Aplicar"}
-                      :onclick "~/.config/eww/scripts/papeis.sh aplicar '${p.nome}' '${papeis-alvo}'"
+                      :onclick "~/.config/eww/scripts/papeis.sh aplicar '${p.nome}' '${papeis-alvo}'" :timeout "10s"
                 (box :orientation "v" :space-evenly false
                   (box :class "papel-mini" :style "background-image: url('${p.miniatura}');")
                   (box :class "papel-legenda" :space-evenly false
@@ -49,5 +49,5 @@
 
     ;; Rodapé
     (box :class "papeis-rodape" :space-evenly false
-      (button :class "papeis-sortear" :onclick "~/.config/eww/scripts/papeis.sh sortear" "SORTEAR")
+      (button :class "papeis-sortear" :onclick "~/.config/eww/scripts/papeis.sh sortear" :timeout "10s" "SORTEAR")
       (label :class "papeis-dica" :halign "end" :hexpand true :text "~/Pictures/Wallpapers"))))

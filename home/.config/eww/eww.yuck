@@ -89,12 +89,12 @@
 
     ;; Ações
     (box :class "acoes" :space-evenly true
-      (button :class "acao" :onclick "~/.config/eww/scripts/acao.sh bloquear" "BLOQUEAR")
+      (button :class "acao" :onclick "~/.config/eww/scripts/acao.sh bloquear" :timeout "10s" "BLOQUEAR")
       (button :class "acao ${confirmar == 'sair' ? 'confirmando' : ''}"
-              :onclick "~/.config/eww/scripts/acao.sh sair"
+              :onclick "~/.config/eww/scripts/acao.sh sair" :timeout "10s"
               {confirmar == "sair" ? "CONFIRMAR?" : "SAIR"})
       (button :class "acao desligar ${confirmar == 'desligar' ? 'confirmando' : ''}"
-              :onclick "~/.config/eww/scripts/acao.sh desligar"
+              :onclick "~/.config/eww/scripts/acao.sh desligar" :timeout "10s"
               {confirmar == "desligar" ? "CONFIRMAR?" : "DESLIGAR"}))))
 
 (defwidget bloco [titulo dado acao]
@@ -117,7 +117,7 @@
       (box :class "saida-lista" :orientation "v" :space-evenly false
         (for s in {saidas.lista}
           (button :class "saida-item ${s.padrao ? 'atual' : ''}"
-                  :onclick "~/.config/eww/scripts/saidas.sh set '${s.nome}' && eww update saidas-aberta=false"
+                  :onclick "~/.config/eww/scripts/saidas.sh set '${s.nome}' && eww update saidas-aberta=false" :timeout "10s"
             (box :space-evenly false :spacing 16
               (label :class "saida-idx" :width 24 :xalign 0 :text {s.idx})
               (label :class "saida-nome" :hexpand true :xalign 0 :limit-width 32 :text {s.rotulo}))))))))
