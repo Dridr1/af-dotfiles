@@ -24,6 +24,7 @@ case "${1:-toggle}" in
         [ -f "$dir/fechada" ] && [ $(( $(agora) - $(cat "$dir/fechada") )) -lt 500 ] && exit
         pkill -x wofi
         ~/.config/eww/scripts/central.sh close
+        ~/.config/eww/scripts/agenda.sh close
         atualizar
         eww update papeis-alvo=ambos
         mon=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .model')   # o eww identifica pelo modelo

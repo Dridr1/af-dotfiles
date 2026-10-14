@@ -23,6 +23,8 @@ ITENS=(
     .local/share/af-identidade
     .local/share/fonts/space
     Pictures/Wallpapers
+    .config/systemd/user/af-calendarios.service
+    .config/systemd/user/af-calendarios.timer
     .zshrc
     .zshenv
 )

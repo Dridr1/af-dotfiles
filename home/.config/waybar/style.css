@@ -96,6 +96,11 @@ window#waybar.empty #window { padding: 0; }
     margin: 6px 0;
     border: 2px solid transparent;
 }
+#custom-relogio:hover { background-color: @superficie; }
+#custom-relogio.aberto {
+    background-color: @superficie;
+    border-color: @borda;
+}
 
 /* Lado direito */
 #mpris,

@@ -1,13 +1,14 @@
 #!/bin/sh
-# Fecha o wofi, a central de controle e o seletor de wallpaper (eww) quando o
-# clique acontece fora deles.
+# Fecha o wofi e os painéis do eww (central, seletor de wallpaper, notificações +
+# calendário) quando o clique acontece fora deles.
 # Nenhum dos dois perde o foco ao clicar fora (layers), então este script é
 # chamado a cada clique pelo Hyprland (bind non_consuming).
 wofi=$(pgrep -xn wofi)
 janelas=$(eww active-windows 2>/dev/null)
 central=$(printf '%s\n' "$janelas" | grep -c '^central:')
 papeis=$(printf '%s\n' "$janelas" | grep -c '^papeis:')
-[ -z "$wofi" ] && [ "$central" -eq 0 ] && [ "$papeis" -eq 0 ] && exit 0
+agenda=$(printf '%s\n' "$janelas" | grep -c '^agenda:')
+[ -z "$wofi" ] && [ "$central" -eq 0 ] && [ "$papeis" -eq 0 ] && [ "$agenda" -eq 0 ] && exit 0
 
 agora=$(awk '{ printf "%d", $1 * 1000 }' /proc/uptime)
 pos=$(hyprctl cursorpos -j)
@@ -36,5 +37,9 @@ fi
 if [ "$papeis" -gt 0 ]; then
     inicio=$(cat "${XDG_RUNTIME_DIR:-/tmp}/af-papeis/aberta" 2>/dev/null || echo 0)
     [ $((agora - inicio)) -ge 500 ] && ! dentro eww-papeis && ~/.config/eww/scripts/papeis.sh close
+fi
+if [ "$agenda" -gt 0 ]; then
+    inicio=$(cat "${XDG_RUNTIME_DIR:-/tmp}/af-agenda/aberta" 2>/dev/null || echo 0)
+    [ $((agora - inicio)) -ge 500 ] && ! dentro eww-agenda && ~/.config/eww/scripts/agenda.sh close
 fi
 exit 0

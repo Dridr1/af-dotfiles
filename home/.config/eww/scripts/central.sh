@@ -22,6 +22,8 @@ case "${1:-toggle}" in
         # fechada há menos de 500 ms pelo mesmo clique: não reabrir
         [ -f "$dir/fechada" ] && [ $(( $(agora) - $(cat "$dir/fechada") )) -lt 500 ] && exit
         pkill -x wofi
+        ~/.config/eww/scripts/agenda.sh close
+        ~/.config/eww/scripts/papeis.sh close
         mon=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .model')   # o eww identifica pelo modelo
         eww update central-aberta=true confirmar=""
         eww open central --screen "$mon" >/dev/null

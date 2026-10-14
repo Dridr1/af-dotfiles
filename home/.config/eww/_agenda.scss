@@ -1,0 +1,81 @@
+// Notificações + calendário — bloco central sob o relógio: contorno 3 px, sombra 8 px
+
+.agenda {
+  background-color: $bg;
+  border: 3px solid $borda;
+  box-shadow: 8px 8px 0 0 $sombra;
+  margin: 0 8px 8px 0;
+}
+
+// ---------- Notificações ----------
+.notif { border-right: 2px solid $regra; }
+.notif-topo {
+  padding: 20px 24px;
+  border-bottom: 2px solid $regra;
+}
+.notif-titulo, .notif-limpar, .notif-idx, .notif-quando,
+.cal-semana label, .cal-dia, .cal-sel, .cal-hora, .cal-nav {
+  font-family: "Space Mono", monospace;
+}
+.notif-titulo { font-size: 12px; }
+.notif-limpar { font-size: 12px; padding: 4px 8px; }
+.notif-limpar:hover label { text-decoration: underline; }
+.notif-rolagem { padding: 8px 24px 24px; }
+.notif-item {
+  padding: 16px 0;
+  border-bottom: 2px solid $regra;
+}
+.notif-idx { font-size: 12px; }
+.notif-app { font-size: 15px; font-weight: 600; }
+.notif-quando { font-size: 12px; margin-left: 12px; }
+.notif-texto { font-size: 15px; margin-top: 4px; }
+.notif-dispensar {
+  min-width: 32px;
+  min-height: 32px;
+  font-size: 18px;
+  margin-left: 8px;
+}
+.notif-dispensar:hover { background-color: $superficie; }
+.notif-vazio { font-size: 16px; padding: 48px 0; }
+
+// ---------- Calendário ----------
+.cal {
+  min-width: 292px;            // 340 px com o padding
+  padding: 20px 24px 24px;
+}
+.cal-topo { margin-bottom: 16px; }
+.cal-titulo { font-size: 20px; font-weight: 600; }
+.cal-nav {
+  min-width: 28px;
+  min-height: 28px;
+  font-size: 14px;
+  border: 2px solid $borda;
+}
+.cal-nav:hover { background-color: $superficie; }
+.cal-semana label { font-size: 12px; min-height: 28px; }
+.cal-dia {
+  min-height: 36px;            // 40 px com o contorno
+  font-size: 13px;
+  border: 2px solid transparent;
+}
+.cal-dia:hover { border-color: $borda; }
+.cal-dia.fora label { opacity: 0.4; }
+.cal-dia.sel { background-color: $superficie; border-color: $borda; }
+.cal-dia.hoje { background-color: $inv-bg; }
+.cal-dia.hoje label { color: $inv-fg; }
+.cal-ponto {
+  min-width: 4px;
+  min-height: 4px;
+  margin-bottom: 4px;
+}
+.cal-ponto.com-evento { background-color: $terracota; }
+
+.cal-eventos {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid $regra;
+}
+.cal-sel { font-size: 12px; margin-bottom: 8px; }
+.cal-evento { margin-bottom: 8px; }
+.cal-hora { font-size: 12px; }
+.cal-ev-titulo, .cal-vazio { font-size: 15px; }

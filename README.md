@@ -42,6 +42,13 @@ Ficam em `~/Pictures/Wallpapers`. Cada conjunto é uma pasta com até quatro var
 
 Cada monitor recebe a variante da sua proporção (ultrawide acima de 2:1) e do tema atual; trocar o tema troca a variante. `SUPER + CTRL + W` abre o seletor (painel à esquerda: AMBOS / LG / NOTEBOOK, miniaturas, sortear); `SUPER + SHIFT + W` sorteia. Por linha de comando: `home/.config/hypr/scripts/wallpaper.sh [aplicar|definir <conjunto> [ambos|<monitor>]|aleatorio|listar]`. A escolha fica em `~/.config/af-tema/wallpaper/` e o `hyprpaper.conf` é gerado (fora do git).
 
+## Notificações e calendário
+
+O relógio da barra (ou `SUPER + CTRL + C`) abre um painel logo abaixo dele: notificações à esquerda (com horário, × para dispensar e LIMPAR) e calendário à direita (mês com ‹ ›, ponto terracota nos dias com evento, eventos do dia selecionado). O relógio ganha um ponto terracota quando há notificações.
+
+- Notificações: o mako chama `eww/scripts/notificacoes.sh registrar` a cada notificação (`on-notify`); o histórico fica em `~/.local/state/af-notificacoes/` (até 50).
+- Calendários (só leitura): links iCal do Google, Outlook ou iCloud em `~/.config/af-calendarios/links` (fora do git). `sudo pacman -S khal vdirsyncer` e depois `hypr/scripts/calendarios.sh configurar` (na primeira vez cria o arquivo de links com instruções). O timer `af-calendarios.timer` sincroniza a cada 15 min; o painel lê os eventos pelo `khal`.
+
 ## Tema claro / escuro
 
 `home/.config/hypr/scripts/tema.sh [toggle|claro|escuro]` — também pelo sol/lua da barra, pelo bloco "Modo escuro" da central ou `SUPER + SHIFT + M`.

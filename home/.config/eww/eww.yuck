@@ -132,3 +132,6 @@
 
 ;; Seletor de wallpaper
 (include "./papeis.yuck")
+
+;; Notificações + calendário (relógio da barra)
+(include "./agenda.yuck")

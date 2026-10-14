@@ -36,10 +36,13 @@
         "separate-outputs": true
     },
 
+    // Relógio: abre o painel de notificações + calendário logo abaixo dele
     "custom/relogio": {
         "exec": "~/.config/waybar/scripts/relogio.sh",
+        "return-type": "json",
         "interval": 10,
-        "on-click": "~/.config/eww/scripts/central.sh",
+        "signal": 8,
+        "on-click": "~/.config/eww/scripts/agenda.sh",
         "tooltip": false
     },
 

@@ -349,6 +349,7 @@ hl.bind(mainMod .. " + ALT + F",  hl.dsp.exec_cmd(scripts .. "/screenshot.sh --i
 hl.bind(mainMod .. " + ALT + S",  hl.dsp.exec_cmd(scripts .. "/screenshot.sh --instant-area"), { description = "Capturar área da tela" })
 hl.bind(mainMod .. " + CTRL + P", hl.dsp.exec_cmd("~/.config/waybar/scripts/sessao.sh"), { description = "Menu de sessão" })
 hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd("~/.config/eww/scripts/central.sh"), { description = "Central de controle" })
+hl.bind(mainMod .. " + CTRL + C", hl.dsp.exec_cmd("~/.config/eww/scripts/agenda.sh"), { description = "Notificações e calendário" })
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(scripts .. "/tema.sh toggle"), { description = "Alternar tema claro / escuro" })
 hl.bind(mainMod .. " + CTRL + W",  hl.dsp.exec_cmd("~/.config/eww/scripts/papeis.sh"), { description = "Seletor de wallpaper" })
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(scripts .. "/wallpaper.sh aleatorio"), { description = "Sortear wallpaper" })

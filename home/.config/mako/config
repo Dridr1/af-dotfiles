@@ -12,6 +12,9 @@ outer-margin=8,0,0,0
 format=<span font_family="Space Mono" size="small">%a</span>\n<b>%s</b>\n%b
 max-icon-size=32
 default-timeout=6000
+max-history=50
+# Histórico próprio para o painel do relógio (com horário e dispensa individual)
+on-notify=exec ~/.config/eww/scripts/notificacoes.sh registrar "$id"
 
 [urgency=critical]
 background-color=#BB6848

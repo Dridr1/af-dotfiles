@@ -1,0 +1,7 @@
+[Unit]
+Description=Sincroniza os calendários do painel do relógio (vdirsyncer)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/hypr/scripts/calendarios.sh sync

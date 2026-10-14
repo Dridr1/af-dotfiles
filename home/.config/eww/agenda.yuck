@@ -1,0 +1,71 @@
+;; Notificações + calendário — painel sob o relógio da barra (esboço "Hyprland Desktop").
+;; Abre pelo relógio ou SUPER + CTRL + C (scripts/agenda.sh).
+
+(defvar notificacoes '{"total":0,"totalfmt":"00","itens":[]}')
+(defvar calendario '{"titulo":"","desloc":0,"linhas":[],"sel":"","sel_rotulo":"","eventos":[],"tem_khal":false}')
+
+(defwindow agenda
+  :monitor 0
+  :geometry (geometry :x "0px" :y "8px" :width "768px" :anchor "top center")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "eww-agenda"
+  (agenda))
+
+(defwidget agenda []
+  (box :class "agenda" :space-evenly false
+
+    ;; ---------- Notificações ----------
+    (box :class "notif" :orientation "v" :hexpand true :space-evenly false
+      (box :class "notif-topo" :space-evenly false
+        (label :class "notif-titulo" :halign "start" :hexpand true
+               :text "NOTIFICAÇÕES / ${notificacoes.totalfmt}")
+        (button :class "notif-limpar" :visible {notificacoes.total > 0}
+                :onclick "~/.config/eww/scripts/notificacoes.sh limpar" "LIMPAR"))
+      (scroll :class "notif-rolagem" :vscroll true :hscroll false
+                :height {notificacoes.total == 0 ? 160 : (notificacoes.total >= 5 ? 440 : notificacoes.total * 92)}
+        (box :orientation "v" :space-evenly false
+          (for n in {notificacoes.itens}
+            (box :class "notif-item" :space-evenly false
+              (label :class "notif-idx" :valign "start" :width 40 :xalign 0 :text {n.idx})
+              (box :orientation "v" :hexpand true :space-evenly false
+                (box :space-evenly false
+                  (label :class "notif-app" :halign "start" :hexpand true :limit-width 24 :text {n.app})
+                  (label :class "notif-quando" :halign "end" :text {n.quando}))
+                (label :class "notif-texto" :halign "start" :xalign 0 :wrap true :truncate false :text {n.texto}))
+              (button :class "notif-dispensar" :valign "start" :tooltip "Dispensar"
+                      :onclick "~/.config/eww/scripts/notificacoes.sh dispensar ${n.n}" "×")))
+          (label :class "notif-vazio" :visible {notificacoes.total == 0} :vexpand true
+                 :text "Nada por aqui."))))
+
+    ;; ---------- Calendário ----------
+    (box :class "cal" :orientation "v" :space-evenly false
+      (box :class "cal-topo" :space-evenly false
+        (label :class "cal-titulo" :halign "start" :hexpand true :text {calendario.titulo})
+        (box :spacing 4 :space-evenly false
+          (button :class "cal-nav" :tooltip "Mês anterior"
+                  :onclick "~/.config/eww/scripts/agenda.sh mes -1" "‹")
+          (button :class "cal-nav" :tooltip "Próximo mês"
+                  :onclick "~/.config/eww/scripts/agenda.sh mes 1" "›")))
+      (box :class "cal-semana" :space-evenly true
+        (label :text "S") (label :text "T") (label :text "Q") (label :text "Q")
+        (label :text "S") (label :text "S") (label :text "D"))
+      (box :class "cal-grade" :orientation "v" :spacing 2 :space-evenly false
+        (for semana in {calendario.linhas}
+          (box :spacing 2 :space-evenly true
+            (for d in semana
+              (button :class "cal-dia ${d.fora ? 'fora' : ''} ${d.hoje ? 'hoje' : ''} ${d.sel ? 'sel' : ''}"
+                      :onclick "~/.config/eww/scripts/agenda.sh dia ${d.data}"
+                (overlay
+                  (label :class "cal-n" :text {d.n})
+                  (box :class "cal-ponto ${d.evento ? 'com-evento' : ''}"
+                       :halign "center" :valign "end")))))))
+      (box :class "cal-eventos" :orientation "v" :space-evenly false
+        (label :class "cal-sel" :halign "start" :text {calendario.sel_rotulo})
+        (for e in {calendario.eventos}
+          (box :class "cal-evento" :space-evenly false
+            (label :class "cal-hora" :width 56 :xalign 0 :valign "start" :text {e.hora})
+            (label :class "cal-ev-titulo" :halign "start" :xalign 0 :wrap true :truncate false :hexpand true :text {e.titulo})))
+        (label :class "cal-vazio" :halign "start" :visible {arraylength(calendario.eventos) == 0}
+               :text {calendario.tem_khal ? "Sem eventos." : "Sem eventos. (calendários não configurados)"})))))
