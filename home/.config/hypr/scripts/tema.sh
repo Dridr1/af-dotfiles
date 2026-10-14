@@ -38,6 +38,11 @@ else
     gsettings set org.gnome.desktop.interface gtk-theme 'AF'
     gsettings set org.gnome.desktop.interface color-scheme 'default'
 fi
+# Ícones (gerados por ~/dotfiles/gerar-icones.sh a partir do Papirus)
+if [ -d ~/.local/share/icons/AF ]; then
+    [ "$novo" = escuro ] && icones=AF-escuro || icones=AF
+    gsettings set org.gnome.desktop.interface icon-theme "$icones"
+fi
 
 # Wallpaper ao vivo, antes das recargas (o link acima vale para os próximos logins)
 fundo=$([ "$novo" = escuro ] && echo carvao || echo argila)

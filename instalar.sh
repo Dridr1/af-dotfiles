@@ -67,6 +67,15 @@ if command -v gsettings >/dev/null; then
     gsettings set org.gnome.desktop.interface monospace-font-name 'Space Mono 11'
 fi
 
+# Ícones: pastas argila sobre o Papirus (precisa de: sudo pacman -S papirus-icon-theme)
+if [ -d /usr/share/icons/Papirus ]; then
+    "$repo/gerar-icones.sh"
+    [ "$tema" = escuro ] && icones=AF-escuro || icones=AF
+    command -v gsettings >/dev/null && gsettings set org.gnome.desktop.interface icon-theme "$icones"
+else
+    echo "Papirus não instalado: ícones AF não gerados (sudo pacman -S papirus-icon-theme)."
+fi
+
 echo
 echo "Pronto (tema $tema)."
 [ -d "$backup" ] && echo "Originais guardados em $backup"
