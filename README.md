@@ -13,7 +13,7 @@ git clone <este repositório> ~/dotfiles
 
 O `instalar.sh` cria atalhos dos lugares de origem (`~/.config/...`) para `home/` deste repositório. O que já existir vai para `~/dotfiles-backup/<data>/`. Pode rodar de novo sem problema.
 
-Programas usados: `hyprland` (config em Lua), `hyprpaper`, `hyprlock`, `hypridle`, `waybar`, `eww` (AUR), `wofi`, `mako`, `kitty`, `zsh` (config do CachyOS), `fastfetch`, `playerctl`, `brightnessctl`, `cliphist`, `grim`, `slurp`, `jq`.
+Programas usados: `hyprland` (config em Lua), `papirus-icon-theme`, `hyprpaper`, `hyprlock`, `hypridle`, `waybar`, `eww` (AUR), `wofi`, `mako`, `kitty`, `zsh` (config do CachyOS), `fastfetch`, `playerctl`, `brightnessctl`, `cliphist`, `grim`, `slurp`, `jq`.
 
 ## Estrutura
 
@@ -30,6 +30,10 @@ Programas usados: `hyprland` (config em Lua), `hyprpaper`, `hyprlock`, `hypridle
 | `.local/share/af-identidade/` | Emblema, ícones, fundos e wallpapers da marca |
 | `.local/share/fonts/space/` | Space Grotesk e Space Mono (OFL) |
 | `.zshrc`, `.zshenv` | Prompt e PATH |
+
+## Ícones
+
+`gerar-icones.sh` monta os temas de ícones **AF** e **AF-escuro** em `~/.local/share/icons` a partir do Papirus instalado: só as pastas são recoloridas (frente argila, aba argila escura, símbolos carvão); o resto vem do Papirus / Papirus-Dark. Os temas gerados ficam fora do git. Rode de novo depois de atualizar o Papirus.
 
 ## Tema claro / escuro
 
