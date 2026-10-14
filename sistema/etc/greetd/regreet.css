@@ -1,0 +1,202 @@
+/* ReGreet AF — esboço "ReGreet" (Claude Design): campo argila, cartão carvão com
+   contorno e sombra sólida papel, selo sálvia, Desligar terracota.
+   Estrutura fixa do ReGreet 0.5 (overlay): 1 fundo · 2 cartão · 3 relógio · 4 rodapé. */
+
+@define-color carvao    #20211F;
+@define-color papel     #F2EFE7;
+@define-color pedra     #DED7CB;
+@define-color argila    #D4A78B;
+@define-color salvia    #B7C7A3;
+@define-color terracota #BB6848;
+@define-color superficie #2B2D29;
+
+* {
+    font-family: "Space Grotesk", sans-serif;
+    border-radius: 0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    outline-color: @terracota;
+}
+
+window.background { background-color: @argila; }
+
+/* ---------- Cartão ---------- */
+overlay > frame:nth-child(2) {
+    background-color: @carvao;
+    border: 4px solid @papel;
+    box-shadow: 8px 8px 0 0 @papel;
+    padding: 16px 16px 8px;
+}
+overlay > frame:nth-child(2) > grid {
+    /* selo sálvia com o emblema no topo; a saudação ("Adriano Fonseca") fica logo abaixo */
+    background-image: url("/usr/local/share/af-login/selo.png");
+    background-repeat: no-repeat;
+    background-position: center 8px;
+    background-size: 96px 96px;
+    padding-top: 120px;
+}
+overlay > frame:nth-child(2) label { color: @papel; }
+
+/* rótulos "User:", "Session:", "Password:" em mono pequeno */
+overlay > frame:nth-child(2) > grid > label {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    color: @pedra;
+}
+
+/* saudação / mensagens: o nome, em 28 px (depois da regra acima, que é mais geral) */
+overlay > frame:nth-child(2) > grid > label:first-child {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: @papel;
+}
+
+/* ---------- Campos e seletores ---------- */
+overlay > frame:nth-child(2) entry,
+overlay > frame:nth-child(2) passwordentry,
+overlay > frame:nth-child(2) combobox button.combo {
+    background-color: @carvao;
+    background-image: none;
+    color: @papel;
+    border: 3px solid @papel;
+    box-shadow: none;
+    min-height: 50px;
+    padding: 0 16px;
+}
+overlay > frame:nth-child(2) entry:focus-within,
+overlay > frame:nth-child(2) passwordentry:focus-within {
+    outline: 2px solid @terracota;
+    outline-offset: 3px;
+}
+overlay > frame:nth-child(2) entry text,
+overlay > frame:nth-child(2) passwordentry text {
+    color: @papel;
+    caret-color: @papel;
+}
+overlay > frame:nth-child(2) passwordentry image,
+overlay > frame:nth-child(2) entry image,
+overlay > frame:nth-child(2) combobox arrow { color: @papel; }
+
+overlay > frame:nth-child(2) combobox button.combo {
+    font-family: "Space Mono", monospace;
+    font-size: 13px;
+}
+overlay > frame:nth-child(2) combobox button.combo:hover { background-color: @superficie; }
+
+/* botões de entrada manual (lápis) */
+overlay > frame:nth-child(2) togglebutton,
+overlay > frame:nth-child(2) button.toggle {
+    background-color: transparent;
+    background-image: none;
+    color: @papel;
+    border: 2px solid transparent;
+    box-shadow: none;
+    min-width: 44px;
+    min-height: 44px;
+}
+overlay > frame:nth-child(2) button.toggle:hover { background-color: @superficie; }
+overlay > frame:nth-child(2) button.toggle:checked {
+    background-color: @papel;
+    color: @carvao;
+}
+
+/* Cancel / Login */
+overlay > frame:nth-child(2) > grid > box > button {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    background-color: transparent;
+    background-image: none;
+    color: @papel;
+    border: 2px solid @papel;
+    box-shadow: none;
+    min-height: 40px;
+    padding: 0 20px;
+}
+overlay > frame:nth-child(2) > grid > box > button:hover { background-color: @superficie; }
+overlay > frame:nth-child(2) > grid > box > button.suggested-action {
+    background-color: @papel;
+    color: @carvao;
+    font-weight: 700;
+}
+overlay > frame:nth-child(2) > grid > box > button.suggested-action label { color: @carvao; }
+overlay > frame:nth-child(2) > grid > box > button.suggested-action:hover { background-color: @pedra; }
+
+/* listas dos seletores */
+popover > contents {
+    background-color: @carvao;
+    color: @papel;
+    border: 3px solid @papel;
+    box-shadow: 4px 4px 0 0 @papel;
+    padding: 4px;
+}
+popover > arrow { background-color: @carvao; border: 3px solid @papel; }
+popover modelbutton, popover row, popover label { color: @papel; font-family: "Space Mono", monospace; }
+popover modelbutton:hover, popover row:hover, popover row:selected {
+    background-color: @papel;
+    color: @carvao;
+}
+popover modelbutton:hover label, popover row:hover label, popover row:selected label { color: @carvao; }
+
+/* ---------- Relógio (topo) ---------- */
+overlay > frame:nth-child(3) {
+    background: none;
+    border: none;
+    box-shadow: none;
+    margin-top: 48px;
+}
+overlay > frame:nth-child(3) label {
+    color: @carvao;
+    font-size: 48px;
+    font-weight: 600;
+}
+
+/* ---------- Rodapé: aviso + Reiniciar / Desligar ---------- */
+overlay > box:last-child { margin-bottom: 48px; }
+
+/* só o conteúdo do aviso tem contorno: escondido, não deixa linha sobrando */
+overlay > box:last-child frame,
+overlay > box:last-child infobar {
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+overlay > box:last-child infobar > revealer > box {
+    background-color: @carvao;
+    color: @papel;
+    border: 3px solid @papel;
+}
+overlay > box:last-child infobar label { color: @papel; font-family: "Space Mono", monospace; }
+overlay > box:last-child infobar.error > revealer > box { background-color: @terracota; }
+overlay > box:last-child infobar.error label { color: @carvao; }
+
+overlay > box:last-child button.destructive-action {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    background-image: none;
+    box-shadow: none;
+    min-height: 40px;
+    padding: 0 16px;
+}
+/* Reiniciar: texto carvão sobre o argila */
+overlay > box:last-child button.destructive-action:first-child {
+    background-color: transparent;
+    color: @carvao;
+    border: 2px solid transparent;
+}
+overlay > box:last-child button.destructive-action:first-child label { color: @carvao; }
+overlay > box:last-child button.destructive-action:first-child:hover { border-bottom-color: @carvao; }
+/* Desligar: bloco terracota, contorno e sombra carvão, pictograma porta */
+overlay > box:last-child button.destructive-action:last-child {
+    background-color: @terracota;
+    background-image: url("/usr/local/share/af-login/porta.png");
+    background-repeat: no-repeat;
+    background-position: 14px center;
+    background-size: 16px 16px;
+    padding-left: 40px;
+    border: 2px solid @carvao;
+    box-shadow: 4px 4px 0 0 @carvao;
+}
+overlay > box:last-child button.destructive-action:last-child label { color: @carvao; }
+overlay > box:last-child button.destructive-action:last-child:hover { background-color: @argila; }
+overlay > box:last-child button.destructive-action:last-child:active { box-shadow: none; }

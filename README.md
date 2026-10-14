@@ -43,16 +43,23 @@ Cada componente lê as cores de um link (`cores.css`, `cores`, `_cores.scss`, `h
 
 ## Tela de login (sistema)
 
-O login usa **greetd + ReGreet** (visual padrão) dentro do compositor `cage`, com `-m last` para aparecer num só monitor, na resolução nativa. Os greeters de console (ly, tuigreet) espelhavam a imagem do notebook no ultrawide.
+O login usa **greetd + ReGreet** dentro do compositor `cage` (`-m last`: um só monitor, na resolução nativa — os greeters de console espelhavam a imagem do notebook no ultrawide). O tema segue o esboço "ReGreet" do Claude Design: campo argila, cartão carvão com contorno e sombra papel, selo sálvia, Desligar terracota.
 
-`sistema/etc/greetd/config.toml` é a config de `/etc/greetd`. Para instalar:
+| Em `sistema/` | Vai para |
+|---|---|
+| `etc/greetd/config.toml` | `/etc/greetd/` — comando do greeter |
+| `etc/greetd/regreet.toml`, `regreet.css` | `/etc/greetd/` — config e tema do ReGreet |
+| `af-login/` | `/usr/local/share/af-login/` — fundo, selo, pictograma porta |
+| fontes de `home/.local/share/fonts/space` | `/usr/local/share/fonts/af-space/` |
 
 ```sh
 sudo pacman -S greetd-regreet cage
 sudo ~/dotfiles/sistema/instalar-sistema.sh
 ```
 
-Vale a partir do próximo boot. O arquivo substituído ganha backup `.antes-regreet-<data>`.
+Vale a partir do próximo boot. Os arquivos substituídos ganham backup `.antes-af-<data>`. Prévia sem sair da sessão: `regreet --demo -c <toml> -s <css>` (com caminhos apontando para `sistema/af-login`).
+
+Limites do ReGreet 0.5: relógio no topo e Reboot / Power Off embaixo ficam centralizados, e os textos dos botões vêm em inglês; o selo é imagem de fundo do cartão e a saudação faz o papel do nome.
 
 ## Atalhos
 

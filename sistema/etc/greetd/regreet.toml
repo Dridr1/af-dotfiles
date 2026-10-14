@@ -1,0 +1,26 @@
+# ReGreet com a identidade AF — esboço "ReGreet" (Claude Design).
+# Imagens e fontes ficam em /usr/local/share (o greeter roda como o usuário "greeter").
+
+[background]
+path = "/usr/local/share/af-login/fundo.png"
+fit = "Cover"
+
+[GTK]
+application_prefer_dark_theme = false
+font_name = "Space Grotesk 12"
+theme_name = "Adwaita"
+icon_theme_name = "Adwaita"
+cursor_blink = false
+
+[commands]
+reboot = ["systemctl", "reboot"]
+poweroff = ["systemctl", "poweroff"]
+
+[appearance]
+# Aparece sob o selo, no lugar do nome do usuário no esboço
+greeting_msg = "Adriano Fonseca"
+
+[widget.clock]
+format = "%H:%M"
+resolution = "1s"
+label_width = 0
