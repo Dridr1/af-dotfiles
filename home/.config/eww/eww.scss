@@ -1,0 +1,158 @@
+// Central de controle AF — contorno 3 px, sombra sólida 8 px.
+// Cores em _cores.scss → _cores-claro.scss ou _cores-escuro.scss (tema.sh troca o link).
+
+@import "cores";
+
+* {
+  all: unset;
+  font-family: "Space Grotesk", sans-serif;
+  color: $fg;
+}
+
+.mono, .data, .bloco-estado, .valor, .acao, .saida-rotulo, .saida-seta, .saida-idx {
+  font-family: "Space Mono", monospace;
+}
+
+// Painel; a margem abre espaço para a sombra deslocada
+.central {
+  background-color: $bg;
+  border: 3px solid $borda;
+  box-shadow: 8px 8px 0 0 $sombra;
+  margin: 0 8px 8px 0;
+}
+
+// Hora e data
+.topo { padding: 24px; }
+.hora {
+  font-size: 28px;
+  font-weight: 600;
+}
+.data {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+// Blocos 2 × 2
+.blocos { padding: 0 24px 24px; }
+.bloco {
+  min-height: 44px;            // 72 px com padding e contorno
+  padding: 12px 16px;
+  border: 2px solid $borda;
+  background-color: transparent;
+}
+.bloco:hover { background-color: $superficie; }
+.bloco.ativo, .bloco.ativo:hover { background-color: $inv-bg; }
+.bloco-titulo {
+  font-size: 15px;
+  font-weight: 600;
+}
+.bloco-estado { font-size: 11px; }
+.bloco.ativo label { color: $inv-fg; }
+
+// Seções separadas por regra
+.secao {
+  padding: 24px;
+  border-top: 2px solid $regra;
+}
+
+// Deslizantes: trilho 12 px com contorno, preenchimento carvão, alça papel com sombra 2 px
+.faixa {
+  min-height: 28px;
+}
+.faixa trough {
+  min-height: 8px;
+  border: 2px solid $borda;
+  background-color: $bg;
+}
+.faixa highlight {
+  background-color: $inv-bg;
+}
+.faixa slider {
+  min-width: 16px;
+  min-height: 16px;
+  margin: -6px;
+  background-color: $bg;
+  border: 2px solid $borda;
+  box-shadow: 2px 2px 0 0 $sombra;
+}
+.faixa slider:hover { background-color: $superficie; }
+.valor { font-size: 12px; }
+
+// Saída de áudio
+.saida-botao {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+.saida-botao:hover .saida-atual, .saida-botao.aberta .saida-atual {
+  text-decoration: underline;
+}
+.saida-rotulo { font-size: 11px; }
+.saida-atual { font-size: 14px; font-weight: 600; }
+.saida-seta { font-size: 12px; }
+.saida-lista {
+  margin-top: 8px;
+  border: 2px solid $borda;
+}
+.saida-item {
+  padding: 10px 12px;
+  border-bottom: 2px solid $superficie;
+}
+.saida-item:last-child { border-bottom: none; }
+.saida-item:hover { background-color: $superficie; }
+.saida-item.atual, .saida-item.atual:hover { background-color: $inv-bg; }
+.saida-item.atual label { color: $inv-fg; }
+.saida-idx { font-size: 11px; }
+.saida-nome { font-size: 14px; }
+
+// Faixa tocando (capa e botão seguem claros nos dois temas, como no esboço)
+.capa {
+  min-width: 52px;
+  min-height: 52px;
+  background-color: $salvia;
+  border: 2px solid $carvao;
+}
+.capa.com-capa {
+  background-size: cover;
+  background-position: center;
+}
+.titulo {
+  font-size: 15px;
+  font-weight: 600;
+}
+.artista { font-size: 14px; }
+.tocar {
+  min-width: 40px;
+  min-height: 40px;
+  border: 2px solid $carvao;
+  background-color: $papel;
+  box-shadow: 2px 2px 0 0 $carvao;
+  margin-right: 2px;
+}
+.tocar:hover { background-color: $pedra; }
+.tocar:active { box-shadow: none; }
+
+// Ações
+.acoes { border-top: 3px solid $borda; }
+.acao {
+  min-height: 52px;
+  font-size: 12px;
+  border-right: 2px solid $borda;
+}
+.acao:hover { background-color: $superficie; }
+.acao.desligar {
+  border-right: none;
+  background-color: $terracota;
+  font-weight: 700;
+}
+.acao.desligar:hover { background-color: $argila; }
+.acao.desligar label { color: $carvao; }   // carvão sobre terracota nos dois temas
+.acao.confirmando, .acao.confirmando:hover {
+  background-color: $inv-bg;
+}
+.acao.confirmando label { color: $inv-fg; }
+
+tooltip {
+  background-color: $bg;
+  border: 2px solid $borda;
+  padding: 4px 8px;
+}

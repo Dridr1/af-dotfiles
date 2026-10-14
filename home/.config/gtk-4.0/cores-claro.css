@@ -1,0 +1,37 @@
+/* Cores do tema GTK4 AF — claro */
+@define-color carvao    #20211F;
+@define-color papel     #F2EFE7;
+@define-color pedra     #DED7CB;
+@define-color argila    #D4A78B;
+@define-color salvia    #B7C7A3;
+@define-color terracota #BB6848;
+@define-color musgo     #506044;
+
+@define-color bg            @papel;
+@define-color fg            @carvao;
+@define-color superficie    @pedra;
+@define-color acento        @musgo;
+@define-color apagado       #8A857C;
+@define-color apagado_borda #A9A398;
+
+@define-color accent_color          @fg;
+@define-color accent_bg_color       @fg;
+@define-color accent_fg_color       @bg;
+@define-color window_bg_color       @bg;
+@define-color window_fg_color       @fg;
+@define-color view_bg_color         @bg;
+@define-color view_fg_color         @fg;
+@define-color headerbar_bg_color    @bg;
+@define-color headerbar_fg_color    @fg;
+@define-color popover_bg_color      @bg;
+@define-color popover_fg_color      @fg;
+@define-color card_bg_color         @bg;
+@define-color sidebar_bg_color      @superficie;
+@define-color destructive_bg_color  @terracota;
+@define-color theme_bg_color          @bg;
+@define-color theme_fg_color          @fg;
+@define-color theme_base_color        @bg;
+@define-color theme_text_color        @fg;
+@define-color theme_selected_bg_color @fg;
+@define-color theme_selected_fg_color @bg;
+@define-color borders                 @fg;

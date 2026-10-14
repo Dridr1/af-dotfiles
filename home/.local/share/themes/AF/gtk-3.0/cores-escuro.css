@@ -1,0 +1,30 @@
+/* Cores do tema GTK3 AF — escuro */
+@define-color carvao    #20211F;
+@define-color papel     #F2EFE7;
+@define-color pedra     #DED7CB;
+@define-color argila    #D4A78B;
+@define-color salvia    #B7C7A3;
+@define-color terracota #BB6848;
+@define-color musgo     #506044;
+
+@define-color bg            @carvao;
+@define-color fg            @papel;
+@define-color superficie    #2B2D29;
+@define-color acento        @argila;
+@define-color apagado       #8F8A80;
+@define-color apagado_borda #5A5850;
+@define-color acelerador    #A9A398;
+
+/* Nomes usados por apps e pelo Adwaita */
+@define-color theme_bg_color          @bg;
+@define-color theme_fg_color          @fg;
+@define-color theme_base_color        @bg;
+@define-color theme_text_color        @fg;
+@define-color theme_selected_bg_color @fg;
+@define-color theme_selected_fg_color @bg;
+@define-color insensitive_fg_color    @apagado;
+@define-color borders                 @fg;
+@define-color link_color              @acento;
+@define-color error_color             @terracota;
+@define-color warning_color           @argila;
+@define-color success_color           @acento;

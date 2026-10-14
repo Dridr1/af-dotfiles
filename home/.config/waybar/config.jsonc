@@ -1,0 +1,104 @@
+// Barra AF — esboço "Hyprland Desktop" (Claude Design), estilo flutuante
+{
+    "layer": "top",
+    "position": "top",
+    "height": 56,          // 52 da barra + 4 da sombra
+    "margin-top": 16,
+    "margin-left": 16,
+    "margin-right": 12,    // 16 menos os 4 px da sombra
+    "spacing": 0,
+
+    "modules-left": ["custom/emblema", "hyprland/workspaces", "hyprland/window"],
+    "modules-center": ["custom/relogio"],
+    "modules-right": ["mpris", "custom/divisor", "pulseaudio", "network", "battery", "tray", "custom/tema", "custom/sessao"],
+
+    // Emblema: abre o lançador de aplicativos
+    // (o ícone vem do style.css; dois módulos "image" juntos deixam a barra invisível)
+    "custom/emblema": {
+        "format": " ",
+        "on-click": "pkill -x wofi || wofi --show drun",
+        "tooltip": false
+    },
+
+    "hyprland/workspaces": {
+        "all-outputs": true,
+        "format": "{icon}",
+        "format-icons": {
+            "1": "01", "2": "02", "3": "03", "4": "04", "5": "05",
+            "6": "06", "7": "07", "8": "08", "9": "09", "10": "10"
+        },
+        "persistent-workspaces": { "1": [], "2": [], "3": [], "4": [], "5": [], "6": [] }
+    },
+
+    "hyprland/window": {
+        "format": "/ {title}",
+        "max-length": 48,
+        "separate-outputs": true
+    },
+
+    "custom/relogio": {
+        "exec": "~/.config/waybar/scripts/relogio.sh",
+        "interval": 10,
+        "on-click": "~/.config/eww/scripts/central.sh",
+        "tooltip": false
+    },
+
+    "mpris": {
+        "format": "{title} / {artist}",
+        "format-paused": "PAUSA / {title}",
+        "max-length": 40,
+        "on-click": "playerctl play-pause",
+        "tooltip": false
+    },
+
+    "custom/divisor": {
+        "format": " ",      // texto vazio faz a waybar esconder o módulo
+        "tooltip": false
+    },
+
+    "pulseaudio": {
+        "format": "VOL {volume}%",
+        "format-muted": "MUDO",
+        "on-click": "~/.config/eww/scripts/central.sh",
+        "on-click-right": "pavucontrol",
+        "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip": false
+    },
+
+    "network": {
+        "format-wifi": "WI-FI",
+        "format-ethernet": "CABO",
+        "format-disconnected": "OFFLINE",
+        "on-click": "~/.config/eww/scripts/central.sh",
+        "tooltip-format": "{ifname} / {ipaddr}",
+        "tooltip-format-wifi": "{essid} / {signalStrength}%"
+    },
+
+    "battery": {
+        "format": "BAT {capacity}%",
+        "format-charging": "BAT {capacity}% +",
+        "states": { "baixa": 20 },
+        "on-click": "~/.config/eww/scripts/central.sh",
+        "tooltip": false
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+
+    // Sol / lua: alterna tema claro e escuro (ícone vem de cores-*.css)
+    "custom/tema": {
+        "format": " ",
+        "on-click": "~/.config/hypr/scripts/tema.sh toggle",
+        "tooltip": false
+    },
+
+    // Botão de sessão em terracota com o pictograma "porta": abre a central
+    "custom/sessao": {
+        "format": " ",
+        "on-click": "~/.config/eww/scripts/central.sh",
+        "on-click-right": "~/.config/waybar/scripts/sessao.sh",
+        "tooltip": false
+    }
+}

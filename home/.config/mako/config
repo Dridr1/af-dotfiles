@@ -1,0 +1,23 @@
+# Notificações AF — cantos retos, contorno 3 px; cores em cores (tema.sh troca o link)
+font=Space Grotesk 11
+include=~/.config/mako/cores
+border-size=3
+border-radius=0
+padding=16,20
+margin=16
+width=400
+height=160
+anchor=top-right
+outer-margin=8,0,0,0
+format=<span font_family="Space Mono" size="small">%a</span>\n<b>%s</b>\n%b
+max-icon-size=32
+default-timeout=6000
+
+[urgency=critical]
+background-color=#BB6848
+text-color=#20211F
+default-timeout=0
+
+# Não perturbe (central de controle): esconde as notificações
+[mode=do-not-disturb]
+invisible=1

@@ -1,0 +1,19 @@
+/* Tema escuro AF para a waybar */
+@define-color carvao     #20211F;
+@define-color papel      #F2EFE7;
+@define-color pedra      #DED7CB;
+@define-color argila     #D4A78B;
+@define-color salvia     #B7C7A3;
+@define-color terracota  #BB6848;
+
+@define-color bg         @carvao;
+@define-color fg         @papel;
+@define-color superficie #2B2D29;
+@define-color inv_bg     @papel;
+@define-color inv_fg     @carvao;
+@define-color borda      @papel;
+@define-color regra      @papel;
+@define-color sombra     @papel;
+
+#custom-emblema { background-image: url("/home/adrianof/.local/share/af-identidade/marca/emblema-papel-64.png"); }
+#custom-tema    { background-image: url("/home/adrianof/.local/share/af-identidade/icones/claro-papel-64.png"); }

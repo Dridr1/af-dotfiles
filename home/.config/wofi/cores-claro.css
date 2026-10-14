@@ -1,0 +1,12 @@
+/* Tema claro AF para o wofi */
+@define-color carvao    #20211F;
+@define-color papel     #F2EFE7;
+@define-color terracota #BB6848;
+
+@define-color bg     @papel;
+@define-color fg     @carvao;
+@define-color inv_bg @carvao;
+@define-color inv_fg @papel;
+@define-color borda  @carvao;
+@define-color regra  @carvao;
+@define-color sombra @carvao;

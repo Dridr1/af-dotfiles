@@ -1,0 +1,4 @@
+/* Tema GTK3 AF — claro. Regras em base.css, cores em cores-claro.css. */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css");
+@import url("cores-claro.css");
+@import url("base.css");

@@ -1,0 +1,158 @@
+/* Barra AF — papel/carvão conforme o tema, contorno 3 px, sombra sólida 4 px.
+   As cores vêm de cores.css → cores-claro.css ou cores-escuro.css (tema.sh troca o link). */
+
+@import url("cores.css");
+
+* {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: @fg;
+}
+
+/* O bloco da barra; a margem abre espaço para a sombra deslocada */
+window#waybar > box {
+    background: @bg;
+    border: 3px solid @borda;
+    box-shadow: 4px 4px 0 0 @sombra;
+    margin: 0 4px 4px 0;
+    padding: 0 8px;
+}
+
+tooltip {
+    background: @bg;
+    border: 2px solid @borda;
+    color: @fg;
+}
+
+/* Emblema / lançador */
+#custom-emblema {
+    min-width: 32px;
+    background-size: 24px 24px;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 2px solid @borda;
+    margin: 6px 16px 6px 0;
+    padding: 0 4px;
+}
+#custom-emblema:hover { background-color: @superficie; }
+
+/* Áreas de trabalho 01–06 */
+#workspaces { margin-right: 16px; }
+
+#workspaces button {
+    min-width: 32px;
+    padding: 0;
+    margin: 6px 4px 6px 0;
+    border: 2px solid @borda;
+    background: transparent;
+    color: @fg;
+    font-weight: bold;
+    transition: none;
+}
+#workspaces button label { font-weight: bold; }
+
+/* Ocupada (fora da área ativa): traço terracota na base */
+#workspaces button:not(.empty) {
+    background-image: linear-gradient(@terracota, @terracota);
+    background-size: 20px 2px;
+    background-position: 50% 85%;
+    background-repeat: no-repeat;
+}
+
+#workspaces button.active {
+    background: @inv_bg;
+    background-image: none;
+    color: @inv_fg;
+}
+
+#workspaces button:hover {
+    background-color: @superficie;
+    box-shadow: none;
+}
+#workspaces button.active:hover { background: @inv_bg; }
+
+#workspaces button.urgent {
+    background: @terracota;
+    background-image: none;
+}
+
+#window { padding: 0 8px; }
+window#waybar.empty #window { padding: 0; }
+
+/* Data e hora */
+#custom-relogio {
+    font-size: 13px;
+    padding: 0 16px;
+    margin: 6px 0;
+    border: 2px solid transparent;
+}
+
+/* Lado direito */
+#mpris,
+#pulseaudio,
+#network,
+#battery {
+    padding: 0 12px;
+    margin: 6px 0;
+}
+
+#mpris:hover,
+#pulseaudio:hover,
+#network:hover {
+    background: @superficie;
+}
+
+#mpris.paused { color: @fg; }
+
+#custom-divisor {
+    min-width: 2px;
+    font-size: 1px;      /* o espaço do format não pode alargar a linha */
+    background: @regra;
+    margin: 16px 8px;
+    padding: 0;
+}
+
+#battery.baixa:not(.charging) {
+    background: @terracota;
+    color: @carvao;
+}
+
+#network.disconnected { color: @terracota; }
+
+#tray { padding: 0 8px; }
+#tray > .needs-attention { background: @terracota; }
+
+/* Tema: sol / lua (ícone vem de cores-*.css) */
+#custom-tema {
+    min-width: 32px;
+    background-size: 20px 20px;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 6px 0 6px 4px;
+    padding: 0 2px;
+}
+#custom-tema:hover { background-color: @superficie; }
+
+/* Sessão: bloco terracota com contorno */
+#custom-sessao {
+    min-width: 32px;
+    background-image: url("/home/adrianof/.local/share/af-identidade/icones/porta-carvao-64.png"); /* carvão sobre terracota nos dois temas */
+    background-size: 20px 20px;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 0 4px;
+    margin: 6px 0 6px 8px;
+    border: 2px solid @borda;
+    background-color: @terracota;
+}
+#custom-sessao:hover { background-color: @argila; }

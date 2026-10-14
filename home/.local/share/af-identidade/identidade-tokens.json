@@ -1,0 +1,45 @@
+{
+  "name": "Adriano Fonseca",
+  "domain": "adrianofonseca.dev",
+  "version": "1.0",
+  "colors": {
+    "carvao": "#20211F",
+    "papel": "#F2EFE7",
+    "pedra": "#DED7CB",
+    "argila": "#D4A78B",
+    "salvia": "#B7C7A3",
+    "laranja": "#BB6848",
+    "musgo": "#506044",
+    "superficie": "#2B2D29",
+    "muted": "#686B62"
+  },
+  "typography": {
+    "primary": "Space Grotesk",
+    "labels": "Space Mono",
+    "nameWeight": 500,
+    "headingWeight": 600,
+    "bodyWeight": 400,
+    "bodySize": 16,
+    "bodyLineHeight": 24
+  },
+  "spacing": [
+    8,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "emblem": {
+    "clearSpaceRatio": 0.16666666666666666,
+    "minimumMainPx": 32,
+    "minimumMicroPx": 16
+  },
+  "motion": {
+    "durationMs": [
+      120,
+      180
+    ],
+    "reducedMotion": "static"
+  }
+}

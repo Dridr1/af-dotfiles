@@ -1,0 +1,493 @@
+/* Base do tema GTK3 AF — usada por AF (claro) e AF-escuro.
+   Cores semânticas definidas em cores-claro.css / cores-escuro.css:
+   @bg @fg @superficie @acento @apagado @apagado_borda @acelerador
+   e as fixas @carvao @papel @argila @salvia @terracota. */
+
+* {
+    -gtk-outline-radius: 0;
+    outline-color: @terracota;
+    outline-width: 2px;
+    outline-offset: 3px;
+    outline-style: solid;
+}
+
+/* ---------- Janelas ---------- */
+window, .background, dialog, .view, textview text, iconview {
+    background-color: @bg;
+    color: @fg;
+}
+
+window.csd, window.csd decoration, decoration, window.solid-csd decoration {
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+}
+
+*:disabled, *:backdrop:disabled { color: @apagado; }
+
+/* Seleção: bloco invertido */
+.view:selected, .view:selected:focus, iconview:selected,
+treeview.view:selected, list row:selected, row:selected,
+flowbox flowboxchild:selected, placessidebar row:selected,
+.sidebar row:selected, menuitem:hover, modelbutton.flat:hover {
+    background-color: @fg;
+    color: @bg;
+}
+selection, *:selected selection, entry selection, textview text selection, label selection {
+    background-color: @argila;
+    color: @carvao;
+}
+
+/* ---------- Barra de título / ferramentas / menu ---------- */
+headerbar, .titlebar, window.csd > .titlebar {
+    background: @bg;
+    color: @fg;
+    border: none;
+    border-bottom: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 44px;
+}
+headerbar:backdrop, .titlebar:backdrop { background: @bg; }
+headerbar .title { font-weight: 600; }
+headerbar .subtitle {
+    font-family: "Space Mono", monospace;
+    font-size: 9pt;
+}
+
+toolbar, .toolbar, .primary-toolbar {
+    background: @bg;
+    border-bottom: 2px solid @fg;
+    padding: 4px 8px;
+}
+
+menubar {
+    background: @bg;
+    box-shadow: none;
+    border-bottom: 2px solid @fg;
+    padding: 0;
+}
+menubar > menuitem { padding: 6px 12px; }
+menubar > menuitem:hover {
+    background: @superficie;
+    color: @fg;
+    box-shadow: none;
+}
+
+/* ---------- Menus e popovers: bloco com sombra sólida ---------- */
+menu, .menu, .context-menu, popover, popover.background {
+    background-color: @bg;
+    color: @fg;
+    border: 3px solid @fg;
+    border-radius: 0;
+    box-shadow: 4px 4px 0 0 @fg;
+    padding: 4px 0;
+}
+menu menuitem, .menu menuitem { padding: 6px 16px; min-height: 20px; }
+menu separator, popover separator { background: @fg; min-height: 1px; margin: 4px 0; }
+menu menuitem accelerator { color: @acelerador; font-family: "Space Mono", monospace; }
+menu menuitem:hover accelerator { color: @superficie; }
+modelbutton.flat { border-radius: 0; padding: 6px 12px; }
+
+tooltip, tooltip.background, .tooltip {
+    background-color: @bg;
+    color: @fg;
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+}
+tooltip * { color: @fg; }
+
+/* ---------- Botões ---------- */
+button {
+    background-image: none;
+    background-color: @bg;
+    color: @fg;
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    padding: 4px 12px;
+    min-height: 24px;
+    transition: none;
+}
+button:hover { background-color: @superficie; }
+button:active, button:checked {
+    background-color: @fg;
+    color: @bg;
+}
+button:disabled {
+    background-color: @bg;
+    border-color: @apagado_borda;
+    color: @apagado;
+}
+button:backdrop { background-image: none; box-shadow: none; }
+
+/* Botão principal: carvão sólido */
+button.suggested-action, button.default {
+    background-color: @fg;
+    color: @bg;
+    border-color: @fg;
+}
+button.suggested-action:hover { background-color: @acento; border-color: @fg; }
+button.destructive-action {
+    background-color: @terracota;
+    color: @carvao;
+    border-color: @fg;
+}
+button.destructive-action:hover { background-color: @argila; }
+
+/* Botões planos (barras de ferramentas, cabeçalhos) */
+button.flat, toolbar button, .toolbar button, headerbar button.titlebutton,
+button.sidebar-button, .path-bar button, notebook > header > tabs > tab button.flat {
+    background-color: transparent;
+    border-color: transparent;
+}
+button.flat:hover, toolbar button:hover, .toolbar button:hover, headerbar button.titlebutton:hover {
+    background-color: @superficie;
+    border-color: @fg;
+}
+button.flat:checked, toolbar button:checked, .toolbar button:checked {
+    background-color: @fg;
+    color: @bg;
+}
+
+/* Barra de caminho do Thunar / seletor de arquivos */
+.path-bar button, .path-bar-box button {
+    border: 2px solid transparent;
+    padding: 2px 8px;
+}
+.path-bar button:checked, .path-bar-box button:checked {
+    background-color: transparent;
+    color: @fg;
+    border-color: @fg;
+    font-weight: 600;
+}
+
+/* ---------- Campos ---------- */
+entry, spinbutton:not(.vertical), combobox entry {
+    background-color: @bg;
+    color: @fg;
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 4px 10px;
+    min-height: 28px;
+    caret-color: @fg;
+}
+entry:focus, spinbutton:focus {
+    border-color: @fg;
+    box-shadow: none;
+    outline: 2px solid @terracota;
+    outline-offset: 3px;
+}
+entry:disabled { background-color: @superficie; color: @apagado; }
+entry.error, entry:focus.error { border-color: @terracota; color: @fg; }
+entry image { color: @fg; }
+spinbutton:not(.vertical) button {
+    border-width: 0 0 0 2px;
+    border-color: @fg;
+}
+
+combobox button.combo, dropdown > button { padding: 4px 10px; }
+
+/* ---------- Listas, árvores, cabeçalhos de coluna ---------- */
+treeview.view { border-color: @superficie; }
+treeview.view:hover { background-color: @superficie; }
+treeview.view:selected:hover { background-color: @fg; }
+treeview.view header button, columnview > header > button {
+    background: @bg;
+    color: @fg;
+    border: none;
+    border-bottom: 2px solid @fg;
+    border-right: 1px solid @superficie;
+    font-family: "Space Mono", monospace;
+    font-size: 9pt;
+    padding: 6px 8px;
+}
+treeview.view header button:hover { background: @superficie; }
+treeview.view.separator { color: @superficie; }
+
+list, listbox { background-color: @bg; }
+list row, listbox row { border-radius: 0; }
+list row:hover, listbox row:hover { background-color: @superficie; }
+
+/* ---------- Barra lateral (Thunar, seletor de arquivos) ---------- */
+placessidebar, .sidebar, placessidebar.view, .sidebar.view,
+.thunar .sidebar, scrolledwindow.sidebar {
+    background-color: @superficie;
+    color: @fg;
+    border: none;
+    border-right: 2px solid @fg;
+}
+placessidebar row, .sidebar row { padding: 2px 8px; min-height: 32px; }
+placessidebar row:selected, .sidebar row:selected,
+.sidebar.view:selected, .sidebar .view:selected {
+    background-color: @bg;
+    color: @fg;
+    font-weight: 600;
+    border-top: 2px solid @fg;
+    border-bottom: 2px solid @fg;
+}
+.sidebar .view, .sidebar treeview.view { background-color: @superficie; }
+.sidebar treeview.view:selected { background-color: @bg; color: @fg; }
+placessidebar label, .sidebar label { color: @fg; }
+
+/* ---------- Abas ---------- */
+notebook, notebook > stack:not(:only-child) {
+    background-color: @bg;
+    border-color: @fg;
+}
+notebook > header {
+    background-color: @bg;
+    border-color: @fg;
+    box-shadow: none;
+}
+notebook > header.top { border-bottom: 2px solid @fg; }
+notebook > header > tabs > tab {
+    border: 2px solid transparent;
+    border-radius: 0;
+    padding: 6px 14px;
+    color: @fg;
+    box-shadow: none;
+}
+notebook > header > tabs > tab:hover { background-color: @superficie; box-shadow: none; }
+notebook > header > tabs > tab:checked {
+    background-color: @fg;
+    color: @bg;
+    box-shadow: none;
+}
+notebook > header > tabs > tab:checked label { color: @bg; }
+stackswitcher > button { border-radius: 0; }
+
+/* ---------- Seleção: caixas, rádios, chaves ---------- */
+check, checkbutton check, treeview.view check {
+    background-image: none;
+    background-color: @bg;
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+    color: @bg;
+    min-width: 16px;
+    min-height: 16px;
+}
+check:checked, check:indeterminate, treeview.view check:checked {
+    background-color: @fg;
+    color: @bg;
+}
+check:hover { background-color: @superficie; }
+check:checked:hover { background-color: @fg; }
+
+radio, radiobutton radio {
+    background-image: none;
+    background-color: @bg;
+    border: 2px solid @fg;
+    border-radius: 100%;   /* o rádio é o único círculo do sistema */
+    box-shadow: none;
+    color: @fg;
+    min-width: 16px;
+    min-height: 16px;
+}
+radio:checked { background-color: @bg; color: @fg; }
+radio:hover { background-color: @superficie; }
+
+switch {
+    background-image: none;
+    background-color: @bg;
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+    color: transparent;
+    min-height: 22px;
+}
+switch:checked { background-color: @salvia; border-color: @fg; }
+switch slider, switch:checked slider {
+    background-image: none;
+    background-color: @fg;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    min-width: 20px;
+    min-height: 20px;
+    margin: 1px;
+}
+switch:disabled { background-color: @superficie; }
+switch image { color: transparent; }
+
+/* ---------- Escalas, progresso, níveis ---------- */
+scale trough, progressbar trough, levelbar trough {
+    background-color: @bg;
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 8px;
+}
+scale highlight, progressbar progress {
+    background-image: none;
+    background-color: @terracota;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+scale slider {
+    background-image: none;
+    background-color: @fg;
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+    min-width: 14px;
+    min-height: 14px;
+}
+scale slider:hover { background-color: @acento; }
+levelbar block.filled, levelbar block.low, levelbar block.high, levelbar block.full {
+    background-color: @salvia;
+    border-color: @fg;
+    border-radius: 0;
+}
+levelbar block.empty { background-color: @bg; border-color: @fg; }
+
+/* ---------- Rolagem: barra fina quadrada ---------- */
+scrollbar { background-color: transparent; border: none; }
+scrollbar slider {
+    background-color: @fg;
+    border: 2px solid transparent;
+    border-radius: 0;
+    min-width: 6px;
+    min-height: 6px;
+}
+scrollbar slider:hover { background-color: @acento; }
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) slider {
+    background-color: @fg;
+    border: 1px solid @bg;
+}
+scrolledwindow undershoot, scrolledwindow overshoot { background: none; }
+
+/* ---------- Diversos ---------- */
+separator { background-color: @fg; min-width: 1px; min-height: 1px; }
+/* Divisor: a área de clique é mais larga; só a linha central de 2 px é pintada */
+paned > separator {
+    background-color: transparent;
+    background-image: image(@fg);
+    background-size: 2px 2px;
+    min-width: 2px;
+    min-height: 2px;
+}
+paned.horizontal > separator { background-repeat: repeat-y; background-position: center; }
+paned.vertical > separator   { background-repeat: repeat-x; background-position: center; }
+
+frame > border, .frame {
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+infobar, infobar.info > revealer > box { background-color: @superficie; color: @fg; border-bottom: 2px solid @fg; }
+infobar.warning > revealer > box { background-color: @argila; color: @carvao; }
+infobar.error > revealer > box { background-color: @terracota; color: @carvao; }
+infobar.question > revealer > box { background-color: @salvia; color: @carvao; }
+
+*:link, link, button.link { color: @acento; }
+*:link:hover, link:hover { color: @terracota; }
+
+rubberband, .rubberband, treeview.view rubberband, flowbox rubberband {
+    background-color: rgba(187, 104, 72, 0.15);
+    border: 2px solid @terracota;
+    border-radius: 0;
+}
+
+statusbar {
+    background-color: @bg;
+    padding: 0 8px;
+    font-family: "Space Mono", monospace;
+    font-size: 9pt;
+}
+statusbar frame > border, statusbar > frame > border { border: none; }
+
+/* Diálogos: botões alinhados e contorno de módulo */
+messagedialog .dialog-action-area button, dialog .dialog-action-area button { border-radius: 0; }
+messagedialog.csd .titlebar, messagedialog .titlebar { border-bottom: none; }
+
+/* ---------- Ajustes de especificidade sobre o Adwaita ----------
+   O Adwaita pinta estados com background-image e seletores mais longos;
+   aqui os gradientes são anulados e os estados repetidos com o mesmo peso. */
+button:hover, button:active, button:checked, button:checked:hover,
+button.suggested-action, button.suggested-action:hover, button.suggested-action:active,
+button.destructive-action, button.destructive-action:hover, button.destructive-action:active,
+check:checked, check:indeterminate, check:checked:hover, check:checked:disabled,
+radio:checked, radio:checked:hover, radio:checked:disabled,
+switch:checked, switch:checked:hover {
+    background-image: none;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+button:checked, button:active, button:checked:hover, button:checked:backdrop {
+    background-color: @fg;
+    color: @bg;
+    border-color: @fg;
+}
+button:checked label, button:active label, button:checked:hover label { color: @bg; }
+
+button.suggested-action, button.suggested-action:backdrop {
+    background-color: @fg;
+    color: @bg;
+    border-color: @fg;
+}
+button.suggested-action:hover { background-color: @acento; color: @bg; }
+button.suggested-action label { color: @bg; }
+
+button.destructive-action, button.destructive-action:backdrop {
+    background-color: @terracota;
+    color: @carvao;
+    border-color: @fg;
+}
+button.destructive-action:hover { background-color: @argila; }
+button.destructive-action label { color: @carvao; }
+
+check:checked, check:indeterminate, check:checked:hover, check:checked:backdrop {
+    background-color: @fg;
+    border-color: @fg;
+    color: @bg;
+}
+radio:checked, radio:checked:hover, radio:checked:backdrop {
+    background-color: @bg;
+    border-color: @fg;
+    color: @fg;
+}
+
+switch:checked, switch:checked:backdrop { background-color: @salvia; border-color: @fg; }
+switch slider, switch:hover slider {
+    background-image: none;
+    background-color: @fg;
+    border-color: @fg;
+    box-shadow: none;
+    min-width: 22px;
+}
+
+notebook > header.top > tabs > tab:checked,
+notebook > header.bottom > tabs > tab:checked,
+notebook > header.left > tabs > tab:checked,
+notebook > header.right > tabs > tab:checked,
+notebook > header.top > tabs > tab:hover,
+notebook > header.bottom > tabs > tab:hover,
+notebook > header > tabs > tab:checked:hover {
+    box-shadow: none;
+}
+notebook > header.top > tabs > tab:checked,
+notebook > header.bottom > tabs > tab:checked,
+notebook > header.left > tabs > tab:checked,
+notebook > header.right > tabs > tab:checked {
+    background-color: @fg;
+    color: @bg;
+}
+
+/* Chave ligada: sálvia com alça carvão nos dois temas */
+switch:checked slider, switch:checked:hover slider { background-color: @carvao; border-color: @carvao; }
+
+/* Cantos retos também em listas suspensas e campos numéricos */
+spinbutton, spinbutton:not(.vertical), spinbutton > entry, spinbutton > button,
+combobox button, combobox > box > button, combobox entry, .linked > button,
+.linked > entry, .linked > button:first-child, .linked > button:last-child {
+    border-radius: 0;
+}

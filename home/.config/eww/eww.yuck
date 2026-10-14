@@ -1,0 +1,131 @@
+;; Central de controle AF — esboço "Central de Controle" (Claude Design)
+;; Abre pelo relógio / status / sessão da waybar ou SUPER + CTRL + S (scripts/central.sh).
+
+(defvar central-aberta false)
+(defvar confirmar "")   ; "sair" ou "desligar" enquanto espera o segundo clique
+(defvar saidas-aberta false)   ; lista de saídas de áudio expandida
+
+(defvar icones "/home/adrianof/.local/share/af-identidade/icones")
+
+;; Tema atual ("claro" / "escuro"), escrito por ~/.config/hypr/scripts/tema.sh
+(defpoll tema :interval "2s" :initial "claro"
+  "cat ~/.config/af-tema/atual 2>/dev/null || echo claro")
+
+;; Os polls só rodam com a central aberta
+(defpoll relogio :interval "10s" :run-while central-aberta
+  :initial '{"hora":"","data":""}'
+  "~/.config/eww/scripts/relogio.sh")
+(defpoll wifi :interval "2s" :run-while central-aberta
+  :initial '{"on":false,"estado":""}'
+  "~/.config/eww/scripts/wifi.sh")
+(defpoll bluetooth :interval "2s" :run-while central-aberta
+  :initial '{"on":false,"estado":""}'
+  "~/.config/eww/scripts/bluetooth.sh")
+(defpoll nao-perturbe :interval "1s" :run-while central-aberta
+  :initial '{"on":false,"estado":""}'
+  "~/.config/eww/scripts/nao-perturbe.sh")
+(defpoll modo-escuro :interval "1s" :run-while central-aberta
+  :initial '{"on":false,"estado":""}'
+  "~/.config/eww/scripts/modo-escuro.sh")
+(defpoll volume :interval "1s" :run-while central-aberta :initial "0"
+  "wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{ printf \"%d\", $2 * 100 + 0.5 }'")
+(defpoll saidas :interval "2s" :run-while central-aberta
+  :initial '{"atual":"","lista":[]}'
+  "~/.config/eww/scripts/saidas.sh")
+(defpoll brilho :interval "2s" :run-while central-aberta :initial "0"
+  "brightnessctl -m | cut -d, -f4 | tr -d %")
+
+(deflisten midia
+  :initial '{"status":"","titulo":"","artista":"","capa":""}'
+  "~/.config/eww/scripts/midia.sh")
+
+(defwindow central
+  :monitor 0
+  :geometry (geometry :x "8px" :y "8px" :width "428px" :anchor "top right")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "eww-central"
+  (central))
+
+(defwidget central []
+  (box :class "central" :orientation "v" :space-evenly false
+
+    ;; Hora e data
+    (box :class "topo" :space-evenly false
+      (label :class "hora" :halign "start" :hexpand true :text {relogio.hora})
+      (label :class "data" :halign "end" :valign "end" :text {relogio.data}))
+
+    ;; Blocos 2 × 2
+    (box :class "blocos" :orientation "v" :spacing 8 :space-evenly false
+      (box :spacing 8 :space-evenly true
+        (bloco :titulo "Wi-Fi" :dado wifi :acao "~/.config/eww/scripts/wifi.sh toggle")
+        (bloco :titulo "Bluetooth" :dado bluetooth :acao "~/.config/eww/scripts/bluetooth.sh toggle"))
+      (box :spacing 8 :space-evenly true
+        (bloco :titulo "Não perturbe" :dado nao-perturbe :acao "~/.config/eww/scripts/nao-perturbe.sh toggle")
+        (bloco :titulo "Modo escuro" :dado modo-escuro :acao "~/.config/hypr/scripts/tema.sh toggle")))
+
+    ;; Volume e brilho
+    (box :class "secao deslizantes" :orientation "v" :spacing 20 :space-evenly false
+      (deslizante :icone "som" :valor volume
+                  :cmd "wpctl set-volume @DEFAULT_AUDIO_SINK@ {}%")
+      (saida)
+      (deslizante :icone "claro" :valor brilho
+                  :cmd "brightnessctl -q set {}%"))
+
+    ;; Faixa tocando
+    (box :class "secao midia" :spacing 16 :space-evenly false
+      (box :class "capa ${midia.capa != '' ? 'com-capa' : ''}"
+           :style {midia.capa != '' ? "background-image: url('${midia.capa}');" : ""})
+      (box :orientation "v" :valign "center" :hexpand true :space-evenly false
+        (label :class "titulo" :halign "start" :limit-width 26
+               :text {midia.titulo != "" ? midia.titulo : "Nada tocando"})
+        (label :class "artista" :halign "start" :limit-width 30 :text {midia.artista}))
+      (button :class "tocar" :valign "center" :visible {midia.status != ""}
+              :tooltip {midia.status == "Playing" ? "Pausar" : "Tocar"}
+              :onclick "playerctl play-pause"
+        (image :path "${icones}/${midia.status == 'Playing' ? 'pausa' : 'som'}-carvao-64.png"
+               :image-width 20 :image-height 20)))
+
+    ;; Ações
+    (box :class "acoes" :space-evenly true
+      (button :class "acao" :onclick "~/.config/eww/scripts/acao.sh bloquear" "BLOQUEAR")
+      (button :class "acao ${confirmar == 'sair' ? 'confirmando' : ''}"
+              :onclick "~/.config/eww/scripts/acao.sh sair"
+              {confirmar == "sair" ? "CONFIRMAR?" : "SAIR"})
+      (button :class "acao desligar ${confirmar == 'desligar' ? 'confirmando' : ''}"
+              :onclick "~/.config/eww/scripts/acao.sh desligar"
+              {confirmar == "desligar" ? "CONFIRMAR?" : "DESLIGAR"}))))
+
+(defwidget bloco [titulo dado acao]
+  (button :class "bloco ${dado.on ? 'ativo' : ''}" :onclick acao
+    (box :orientation "v" :space-evenly false
+      (label :class "bloco-titulo" :halign "start" :text titulo)
+      (label :class "bloco-estado" :halign "start" :valign "end" :vexpand true
+             :limit-width 18 :text {dado.estado}))))
+
+;; Saída de áudio: linha com a saída atual; clicar expande a lista numerada
+(defwidget saida []
+  (box :class "saida" :orientation "v" :space-evenly false
+    (button :class "saida-botao ${saidas-aberta ? 'aberta' : ''}"
+            :onclick "eww update saidas-aberta=${!saidas-aberta}"
+      (box :space-evenly false :spacing 16
+        (label :class "saida-rotulo" :width 24 :xalign 0 :text "SAÍDA")
+        (label :class "saida-atual" :hexpand true :xalign 0 :limit-width 28 :text {saidas.atual})
+        (label :class "saida-seta" :text {saidas-aberta ? "↑" : "↓"})))
+    (revealer :reveal saidas-aberta :transition "slidedown" :duration "150ms"
+      (box :class "saida-lista" :orientation "v" :space-evenly false
+        (for s in {saidas.lista}
+          (button :class "saida-item ${s.padrao ? 'atual' : ''}"
+                  :onclick "~/.config/eww/scripts/saidas.sh set '${s.nome}' && eww update saidas-aberta=false"
+            (box :space-evenly false :spacing 16
+              (label :class "saida-idx" :width 24 :xalign 0 :text {s.idx})
+              (label :class "saida-nome" :hexpand true :xalign 0 :limit-width 32 :text {s.rotulo}))))))))
+
+(defwidget deslizante [icone valor cmd]
+  (box :class "deslizante" :spacing 16 :space-evenly false
+    (image :path "${icones}/${icone}-${tema == 'escuro' ? 'papel' : 'carvao'}-64.png"
+           :image-width 20 :image-height 20)
+    (scale :class "faixa" :hexpand true :min 0 :max 101 :round-digits 0
+           :value valor :onchange cmd)
+    (label :class "valor" :xalign 1 :width 40 :text valor)))

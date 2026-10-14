@@ -1,0 +1,12 @@
+# Lançador AF
+width=520
+height=420
+location=top_left
+xoffset=16
+yoffset=8
+prompt=Buscar
+insensitive=true
+allow_images=false
+hide_scroll=true
+no_actions=true
+term=kitty

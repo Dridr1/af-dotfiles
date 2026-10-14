@@ -1,0 +1,275 @@
+/* Tema GTK4 AF — carregado com prioridade de usuário sobre o tema padrão do GTK4.
+   Cores em cores.css → cores-claro.css ou cores-escuro.css (tema.sh troca o link).
+   Apps GTK4 só leem este arquivo ao abrir. */
+
+@import url("cores.css");
+
+/* Foco: anel terracota só quando o foco vem do teclado */
+*:focus-visible {
+    outline-color: @terracota;
+    outline-style: solid;
+    outline-width: 2px;
+    outline-offset: 3px;
+}
+
+window, .background, .view, textview > text, dialog {
+    background-color: @bg;
+    color: @fg;
+}
+window.csd, window.csd.maximized, window.solid-csd {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+selection, text > selection, label > selection {
+    background-color: @argila;
+    color: @carvao;
+}
+row:selected, listview > row:selected, columnview > listview > row:selected,
+gridview > child:selected, .view:selected, list > row:selected {
+    background-color: @fg;
+    color: @bg;
+}
+row:hover, listview > row:hover, list > row:hover { background-color: @superficie; }
+row:selected:hover { background-color: @fg; }
+
+/* Barra de título */
+headerbar, .titlebar {
+    background-image: none;
+    background-color: @bg;
+    color: @fg;
+    border-bottom: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 44px;
+}
+headerbar .title, windowtitle .title { font-weight: 600; }
+headerbar .subtitle, windowtitle .subtitle { font-family: "Space Mono", monospace; font-size: 9pt; }
+
+/* Botões */
+button {
+    background-image: none;
+    background-color: @bg;
+    color: @fg;
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 4px 12px;
+    min-height: 24px;
+}
+button:hover { background-color: @superficie; }
+button:active, button:checked, button:checked:hover {
+    background-color: @fg;
+    color: @bg;
+}
+button:disabled { border-color: @apagado_borda; color: @apagado; background-color: @bg; }
+button.flat, headerbar button, button.image-button.flat, .linked > button.flat {
+    background-color: transparent;
+    border-color: transparent;
+}
+button.flat:hover, headerbar button:hover {
+    background-color: @superficie;
+    border-color: @fg;
+}
+button.flat:checked, headerbar button:checked {
+    background-color: @fg;
+    color: @bg;
+}
+button.suggested-action { background-color: @fg; color: @bg; border-color: @fg; }
+button.suggested-action:hover { background-color: @acento; }
+button.destructive-action { background-color: @terracota; color: @carvao; border-color: @fg; }
+button.destructive-action:hover { background-color: @argila; }
+windowcontrols > button, windowcontrols > button > image {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}
+windowcontrols > button:hover > image { background-color: @superficie; }
+
+/* Seletores de abas / alternadores */
+stackswitcher > button, .linked > button { border-radius: 0; }
+notebook > header {
+    background-color: @bg;
+    border-color: @fg;
+    box-shadow: none;
+}
+notebook > header.top { border-bottom: 2px solid @fg; }
+notebook > header > tabs > tab {
+    border-radius: 0;
+    box-shadow: none;
+    padding: 6px 14px;
+    color: @fg;
+}
+notebook > header > tabs > tab:hover { background-color: @superficie; box-shadow: none; }
+notebook > header > tabs > tab:checked {
+    background-color: @fg;
+    color: @bg;
+    box-shadow: none;
+}
+
+/* Campos */
+entry, spinbutton, passwordentry, searchentry {
+    background-image: none;
+    background-color: @bg;
+    color: @fg;
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 28px;
+}
+entry:focus-within, spinbutton:focus-within, searchentry:focus-within {
+    box-shadow: none;
+    outline: 2px solid @terracota;
+    outline-offset: 3px;
+}
+spinbutton > button { border-width: 0 0 0 2px; }
+
+/* Listas suspensas e popovers: bloco com sombra sólida */
+dropdown > button, combobox > button { padding: 4px 10px; }
+popover > contents, popover.menu > contents, popover.background > contents {
+    background-color: @bg;
+    color: @fg;
+    border: 3px solid @fg;
+    border-radius: 0;
+    box-shadow: 4px 4px 0 0 @fg;
+    padding: 4px;
+}
+popover > arrow { background-color: @bg; border: 3px solid @fg; }
+popover modelbutton, popover listview > row, popover row { border-radius: 0; padding: 6px 12px; }
+popover modelbutton:hover, popover listview > row:hover, popover row:hover,
+popover listview > row:selected { background-color: @fg; color: @bg; }
+
+tooltip, tooltip.background {
+    background-color: @bg;
+    color: @fg;
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Caixas, rádios, chaves */
+checkbutton > check, check {
+    background-image: none;
+    background-color: @bg;
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+    color: @bg;
+    min-width: 16px;
+    min-height: 16px;
+}
+checkbutton > check:checked, check:checked, check:indeterminate {
+    background-color: @fg;
+    color: @bg;
+}
+checkbutton > radio, radio {
+    background-image: none;
+    background-color: @bg;
+    border: 2px solid @fg;
+    border-radius: 100%;   /* o rádio é o único círculo do sistema */
+    box-shadow: none;
+    color: @fg;
+    min-width: 16px;
+    min-height: 16px;
+}
+checkbutton > radio:checked, radio:checked { background-color: @bg; color: @fg; }
+
+switch {
+    background-image: none;
+    background-color: @bg;
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+    color: transparent;
+}
+switch:checked { background-color: @salvia; color: transparent; }
+switch > slider {
+    background-image: none;
+    background-color: @fg;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    min-width: 22px;
+    min-height: 20px;
+    margin: 1px;
+}
+switch > image { color: transparent; }
+
+/* Escalas (volume), progresso, níveis */
+scale > trough, progressbar > trough, levelbar > trough {
+    background-image: none;
+    background-color: @bg;
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 8px;
+}
+scale > trough > highlight, progressbar > trough > progress {
+    background-image: none;
+    background-color: @terracota;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    min-width: 0;
+    min-height: 4px;
+}
+scale > trough > slider {
+    background-image: none;
+    background-color: @fg;
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+    min-width: 14px;
+    min-height: 14px;
+    margin: -5px;
+}
+scale > trough > slider:hover { background-color: @acento; }
+scale > marks > indicator { background-color: @fg; }
+scale value, scale > marks label { font-family: "Space Mono", monospace; font-size: 9pt; }
+
+levelbar > trough > block {
+    border-radius: 0;
+    border: none;
+}
+levelbar > trough > block.filled, levelbar > trough > block.low,
+levelbar > trough > block.high, levelbar > trough > block.full { background-color: @salvia; }
+levelbar > trough > block.empty { background-color: @bg; }
+
+/* Rolagem */
+scrollbar { background-color: transparent; }
+scrollbar > range > trough > slider {
+    background-color: @fg;
+    border-radius: 0;
+    min-width: 6px;
+    min-height: 6px;
+}
+scrollbar > range > trough > slider:hover { background-color: @acento; }
+
+/* Divisores e molduras */
+separator { background-color: @fg; min-width: 1px; min-height: 1px; }
+frame, .frame, .card, list.boxed-list {
+    border: 2px solid @fg;
+    border-radius: 0;
+    box-shadow: none;
+}
+.sidebar, .navigation-sidebar {
+    background-color: @superficie;
+    border-right: 2px solid @fg;
+}
+.navigation-sidebar > row:selected { background-color: @bg; color: @fg; font-weight: 600; }
+
+link, button.link, *:link { color: @acento; }
+link:hover, button.link:hover { color: @terracota; }
+
+columnview > header > button, treeview.view > header > button {
+    background-color: @bg;
+    border: none;
+    border-bottom: 2px solid @fg;
+    font-family: "Space Mono", monospace;
+    font-size: 9pt;
+}
+
+/* Chave ligada: sálvia com alça carvão nos dois temas */
+switch:checked > slider { background-color: @carvao; }

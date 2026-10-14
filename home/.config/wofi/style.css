@@ -1,0 +1,55 @@
+/* Lançador AF — contorno 3 px e sombra sólida 8 px; cores em cores.css (tema.sh troca o link) */
+@import url("cores.css");
+
+* {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+    border-radius: 0;
+}
+
+window {
+    background-color: transparent;
+}
+
+#outer-box {
+    background-color: @bg;
+    border: 3px solid @borda;
+    box-shadow: 8px 8px 0 0 @sombra;
+    margin: 0 8px 8px 0;
+    padding: 24px;
+}
+
+#input {
+    font-family: "Space Mono", monospace;
+    font-size: 14px;
+    background: @bg;
+    color: @fg;
+    border: 2px solid @borda;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 8px 12px;
+    margin-bottom: 16px;
+}
+#input:focus {
+    outline: 2px solid @terracota;
+    outline-offset: 3px;
+}
+#input image { color: @fg; }
+
+#scroll, #inner-box {
+    background: transparent;
+}
+
+#entry {
+    padding: 12px 8px;
+    border-bottom: 1.5px solid @regra;
+    color: @fg;
+}
+
+#entry:selected {
+    background-color: @inv_bg;
+    outline: none;
+}
+
+#text { color: @fg; }
+#entry:selected #text { color: @inv_fg; }

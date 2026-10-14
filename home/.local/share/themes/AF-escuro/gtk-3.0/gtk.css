@@ -1,0 +1,4 @@
+/* Tema GTK3 AF — escuro. Usa a base e as cores do tema AF. */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+@import url("../../AF/gtk-3.0/cores-escuro.css");
+@import url("../../AF/gtk-3.0/base.css");
