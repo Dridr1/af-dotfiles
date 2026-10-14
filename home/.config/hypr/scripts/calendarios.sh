@@ -84,7 +84,8 @@ firstweekday = 0
 EOF
     } > "$kconf"
 
-    yes | vdirsyncer discover >/dev/null
+    # com collections = null o discover não pergunta nada (e "yes |" quebrava com pipefail)
+    vdirsyncer discover < /dev/null >/dev/null
     sync
     systemctl --user daemon-reload
     systemctl --user enable --now af-calendarios.timer >/dev/null 2>&1 || true
