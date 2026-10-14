@@ -24,19 +24,19 @@
         (button :class "notif-limpar" :visible {notificacoes.total > 0}
                 :onclick "~/.config/eww/scripts/notificacoes.sh limpar" "LIMPAR"))
       (scroll :class "notif-rolagem" :vscroll true :hscroll false
-                :height {notificacoes.total == 0 ? 160 : (notificacoes.total >= 5 ? 440 : notificacoes.total * 92)}
+                :height 336   ; mesma altura da coluna do calendário; rola quando passa disso
         (box :orientation "v" :space-evenly false
           (for n in {notificacoes.itens}
             ;; clicar leva à origem (ação padrão ou janela do app); × só dispensa
-            (eventbox :class "notif-item" :cursor "pointer"
+            (eventbox :class "notif-clique" :cursor "pointer"
                       :onclick "~/.config/eww/scripts/notificacoes.sh abrir ${n.n}"
-              (box :space-evenly false
+              (box :class "notif-item" :space-evenly false
                 (label :class "notif-idx" :valign "start" :width 40 :xalign 0 :text {n.idx})
                 (box :orientation "v" :hexpand true :space-evenly false
                   (box :space-evenly false
                     (label :class "notif-app" :halign "start" :hexpand true :limit-width 24 :text {n.app})
                     (label :class "notif-quando" :halign "end" :text {n.quando}))
-                  (label :class "notif-texto" :halign "start" :xalign 0 :wrap true :truncate false :text {n.texto}))
+                  (label :class "notif-texto" :halign "start" :xalign 0 :wrap true :truncate false :show-truncated false :text {n.texto}))
                 (button :class "notif-dispensar" :valign "start" :tooltip "Dispensar"
                         :onclick "~/.config/eww/scripts/notificacoes.sh dispensar ${n.n}" "×"))))
           (label :class "notif-vazio" :visible {notificacoes.total == 0} :vexpand true
@@ -69,6 +69,6 @@
         (for e in {calendario.eventos}
           (box :class "cal-evento" :space-evenly false
             (label :class "cal-hora" :width 56 :xalign 0 :valign "start" :text {e.hora})
-            (label :class "cal-ev-titulo" :halign "start" :xalign 0 :wrap true :truncate false :hexpand true :text {e.titulo})))
+            (label :class "cal-ev-titulo" :halign "start" :xalign 0 :wrap true :truncate false :show-truncated false :hexpand true :text {e.titulo})))
         (label :class "cal-vazio" :halign "start" :visible {arraylength(calendario.eventos) == 0}
                :text {calendario.tem_khal ? "Sem eventos." : "Sem eventos. (calendários não configurados)"})))))

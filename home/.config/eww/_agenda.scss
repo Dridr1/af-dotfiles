@@ -25,7 +25,8 @@
   padding: 16px 0;
   border-bottom: 2px solid $regra;
 }
-.notif-item:hover { background-color: $superficie; }
+// o eventbox não aplica padding: espaçamento e linha ficam na caixa interna
+.notif-clique:hover .notif-item { background-color: $superficie; }
 .notif-idx { font-size: 12px; }
 .notif-app { font-size: 15px; font-weight: 600; }
 .notif-quando { font-size: 12px; margin-left: 12px; }
