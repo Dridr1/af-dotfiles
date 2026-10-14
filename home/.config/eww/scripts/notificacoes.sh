@@ -24,11 +24,17 @@ avisar() {   # atualiza o ponto da waybar e o painel, se estiver aberto
 }
 
 listar() {
+    # o texto já sai quebrado em linhas (~36 caracteres): com quebra automática, o GTK3
+    # pede a largura do texto inteiro e a coluna das notificações empurraria o calendário
     jq -c 'def p2: tostring | if length < 2 then "0" + . else . end;
+        def quebrar($n): gsub("\\s+"; " ") | split(" ")
+            | reduce .[] as $w ([""]; if (.[-1] | length) == 0 then .[-1] = $w
+                elif ((.[-1] | length) + 1 + ($w | length)) <= $n then .[-1] += " " + $w
+                else . + [$w] end) | join("\n");
         reverse | to_entries | map(.value + {idx: ((.key + 1) | p2),
             texto: (.value | if (.app | ascii_downcase) == (.titulo | ascii_downcase) or .titulo == "" then .corpo
                              elif .corpo == "" then .titulo
-                             else .titulo + " / " + .corpo end)})
+                             else .titulo + " / " + .corpo end | quebrar(36))})
         | {total: length, totalfmt: (length | p2), itens: .}' "$log"
 }
 

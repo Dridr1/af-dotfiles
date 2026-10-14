@@ -8,7 +8,10 @@
 }
 
 // ---------- Notificações ----------
-.notif { border-right: 2px solid $regra; }
+.notif {
+  min-width: 418px;            // 420 px com a linha, como no esboço
+  border-right: 2px solid $regra;
+}
 .notif-topo {
   padding: 20px 24px;
   border-bottom: 2px solid $regra;
@@ -68,7 +71,7 @@
 .cal-ponto {
   min-width: 4px;
   min-height: 4px;
-  margin-bottom: 4px;
+  margin-top: 2px;
 }
 .cal-ponto.com-evento { background-color: $terracota; }
 

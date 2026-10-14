@@ -36,7 +36,7 @@
                   (box :space-evenly false
                     (label :class "notif-app" :halign "start" :hexpand true :limit-width 24 :text {n.app})
                     (label :class "notif-quando" :halign "end" :text {n.quando}))
-                  (label :class "notif-texto" :halign "start" :xalign 0 :wrap true :truncate false :show-truncated false :text {n.texto}))
+                  (label :class "notif-texto" :halign "start" :xalign 0 :truncate false :show-truncated false :text {n.texto}))
                 (button :class "notif-dispensar" :valign "start" :tooltip "Dispensar"
                         :onclick "~/.config/eww/scripts/notificacoes.sh dispensar ${n.n}" "×"))))
           (label :class "notif-vazio" :visible {notificacoes.total == 0} :vexpand true
@@ -60,15 +60,15 @@
             (for d in semana
               (button :class "cal-dia ${d.fora ? 'fora' : ''} ${d.hoje ? 'hoje' : ''} ${d.sel ? 'sel' : ''}"
                       :onclick "~/.config/eww/scripts/agenda.sh dia ${d.data}"
-                (overlay
+                ;; coluna simples (sem overlay: no GTK3 a camada de cima capturava o clique)
+                (box :orientation "v" :space-evenly false :valign "center"
                   (label :class "cal-n" :text {d.n})
-                  (box :class "cal-ponto ${d.evento ? 'com-evento' : ''}"
-                       :halign "center" :valign "end")))))))
+                  (box :class "cal-ponto ${d.evento ? 'com-evento' : ''}" :halign "center")))))))
       (box :class "cal-eventos" :orientation "v" :space-evenly false
         (label :class "cal-sel" :halign "start" :text {calendario.sel_rotulo})
         (for e in {calendario.eventos}
           (box :class "cal-evento" :space-evenly false
             (label :class "cal-hora" :width 56 :xalign 0 :valign "start" :text {e.hora})
-            (label :class "cal-ev-titulo" :halign "start" :xalign 0 :wrap true :truncate false :show-truncated false :hexpand true :text {e.titulo})))
+            (label :class "cal-ev-titulo" :halign "start" :xalign 0 :truncate false :show-truncated false :hexpand true :text {e.titulo})))
         (label :class "cal-vazio" :halign "start" :visible {arraylength(calendario.eventos) == 0}
                :text {calendario.tem_khal ? "Sem eventos." : "Sem eventos. (calendários não configurados)"})))))

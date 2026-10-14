@@ -12,6 +12,7 @@ import json
 import shutil
 import subprocess
 import sys
+import textwrap
 
 MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho",
          "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"]
@@ -49,7 +50,8 @@ def eventos(inicio: dt.date, fim: dt.date) -> dict:
             if dia < d1 or dia == d0 or hora:
                 por_dia.setdefault(dia.isoformat(), []).append({
                     "hora": hora if (hora and dia == d0) else "DIA",
-                    "titulo": titulo,
+                    # já quebrado (~28 caracteres): ver o comentário em notificacoes.sh
+                    "titulo": "\n".join(textwrap.wrap(titulo.strip(), 28)) or titulo,
                     "calendario": calendario_nome,
                 })
             dia += dt.timedelta(days=1)
