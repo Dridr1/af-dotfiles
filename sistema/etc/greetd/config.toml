@@ -1,10 +1,10 @@
-# greetd + tuigreet com a identidade AF (modo escuro do design system).
-# As cores usam a paleta do console definida em /etc/greetd/af.vtrgb:
-#   black = carvão · yellow = argila · gray = pedra · white = papel · red = terracota
+# greetd + ReGreet (visual padrão), rodando no compositor cage.
+# -s: permite trocar de TTY (CTRL + ALT + F2…) durante o login
+# -m last: usa só um monitor, na resolução nativa (sem espelhar no ultrawide)
 
 [terminal]
 vt = 1
 
 [default_session]
-command = "tuigreet --cmd start-hyprland --remember --asterisks --time --time-format '%d / %m / %Y   %H:%M' --greeting 'Adriano Fonseca' --width 56 --container-padding 2 --prompt-padding 1 --theme 'container=black;border=white;title=yellow;text=white;greet=yellow;prompt=yellow;input=white;time=gray;action=gray;button=yellow'"
+command = "cage -s -m last -- regreet"
 user = "greeter"

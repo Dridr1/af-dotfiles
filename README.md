@@ -43,13 +43,16 @@ Cada componente lê as cores de um link (`cores.css`, `cores`, `_cores.scss`, `h
 
 ## Tela de login (sistema)
 
-`sistema/` guarda os arquivos de `/etc` (precisam de root):
+O login usa **greetd + ReGreet** (visual padrão) dentro do compositor `cage`, com `-m last` para aparecer num só monitor, na resolução nativa. Os greeters de console (ly, tuigreet) espelhavam a imagem do notebook no ultrawide.
 
-- `etc/greetd/config.toml` — tuigreet com cartão carvão, contorno papel e rótulos argila;
-- `etc/greetd/af.vtrgb` — paleta AF do console (a mesma do kitty), para os nomes de cor do tuigreet virarem as cores da marca;
-- `etc/systemd/system/greetd.service.d/af-cores.conf` — aplica a paleta antes do greetd.
+`sistema/etc/greetd/config.toml` é a config de `/etc/greetd`. Para instalar:
 
-Instale com `sudo ~/dotfiles/sistema/instalar-sistema.sh`; vale a partir do próximo boot. Os arquivos substituídos ganham backup `.antes-af-<data>`.
+```sh
+sudo pacman -S greetd-regreet cage
+sudo ~/dotfiles/sistema/instalar-sistema.sh
+```
+
+Vale a partir do próximo boot. O arquivo substituído ganha backup `.antes-regreet-<data>`.
 
 ## Atalhos
 
