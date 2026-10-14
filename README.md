@@ -41,6 +41,16 @@ Programas usados: `hyprland` (config em Lua), `papirus-icon-theme`, `hyprpaper`,
 
 Cada componente lê as cores de um link (`cores.css`, `cores`, `_cores.scss`, `hyprpaper.conf`) que aponta para a versão `-claro` ou `-escuro`. Esses links ficam fora do git. Para mudar uma cor, edite os arquivos `cores-claro` / `cores-escuro`.
 
+## Tela de login (sistema)
+
+`sistema/` guarda os arquivos de `/etc` (precisam de root):
+
+- `etc/greetd/config.toml` — tuigreet com cartão carvão, contorno papel e rótulos argila;
+- `etc/greetd/af.vtrgb` — paleta AF do console (a mesma do kitty), para os nomes de cor do tuigreet virarem as cores da marca;
+- `etc/systemd/system/greetd.service.d/af-cores.conf` — aplica a paleta antes do greetd.
+
+Instale com `sudo ~/dotfiles/sistema/instalar-sistema.sh`; vale a partir do próximo boot. Os arquivos substituídos ganham backup `.antes-af-<data>`.
+
 ## Atalhos
 
 Os mesmos do [ML4W](https://github.com/mylinuxforwork/dotfiles), só os que têm programa equivalente aqui. `SUPER + CTRL + K` lista todos.
