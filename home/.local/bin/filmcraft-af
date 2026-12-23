@@ -1,0 +1,19 @@
+#!/bin/sh
+# FilmCraft com o servidor de controle ligado, para o Claude editar no app aberto.
+#   filmcraft-af [arquivos]  abre o app (é o que o atalho do menu usa)
+#   filmcraft-af mcp         servidor MCP ligado ao app aberto (para o Claude Code)
+# A chave fica fora do git, em ~/.config/af-filmcraft/control.token.
+porta=9886
+chave="$HOME/.config/af-filmcraft/control.token"
+if [ ! -s "$chave" ]; then
+    mkdir -p "$(dirname "$chave")"
+    (umask 077; od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > "$chave")
+fi
+FILMCRAFT_CONTROL_TOKEN=$(cat "$chave")
+export FILMCRAFT_CONTROL_TOKEN
+
+if [ "$1" = mcp ]; then
+    exec filmcraft-cli --bridge "127.0.0.1:$porta" mcp
+fi
+# Escala 1.2 do notebook: o XWayland não amplia (force_zero_scaling), o app se ajusta.
+WINIT_X11_SCALE_FACTOR=1.2 exec filmcraft --control "$porta" "$@"

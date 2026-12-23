@@ -18,6 +18,8 @@ ITENS=(
     .config/fastfetch
     .config/gtk-3.0/settings.ini
     .config/gtk-4.0
+    .local/share/applications/ai.storyteller.filmcraft.desktop
+    .local/bin/filmcraft-af
     .local/share/themes/AF
     .local/share/themes/AF-escuro
     .local/share/af-identidade
