@@ -9,7 +9,7 @@
   color: $fg;
 }
 
-.mono, .data, .bloco-estado, .valor, .acao, .saida-rotulo, .saida-seta, .saida-idx {
+.mono, .data, .bloco-estado, .valor, .acao, .saida-rotulo, .saida-seta, .saida-idx, .perfil {
   font-family: "Space Mono", monospace;
 }
 
@@ -48,6 +48,18 @@
 }
 .bloco-estado { font-size: 11px; }
 .bloco.ativo label { color: $inv-fg; }
+
+// Perfil de energia: três segmentos num contorno só
+.energia { border: 2px solid $borda; }
+.perfil {
+  min-height: 36px;
+  font-size: 11px;
+  border-right: 2px solid $borda;
+}
+.perfil.performance { border-right: none; }
+.perfil:hover { background-color: $superficie; }
+.perfil.ativo, .perfil.ativo:hover { background-color: $inv-bg; }
+.perfil.ativo label { color: $inv-fg; }
 
 // Seções separadas por regra
 .secao {

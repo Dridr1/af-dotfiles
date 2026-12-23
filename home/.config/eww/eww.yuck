@@ -35,6 +35,10 @@
 (defpoll brilho :interval "2s" :run-while central-aberta :initial "0"
   "brightnessctl -m | cut -d, -f4 | tr -d %")
 
+;; busctl em vez de powerprofilesctl: leve o bastante para consultar a cada 2 s
+(defpoll energia :interval "2s" :run-while central-aberta :initial ""
+  "busctl get-property net.hadess.PowerProfiles /net/hadess/PowerProfiles net.hadess.PowerProfiles ActiveProfile | cut -d'\"' -f2")
+
 (deflisten midia
   :initial '{"status":"","titulo":"","artista":"","capa":""}'
   "~/.config/eww/scripts/midia.sh")
@@ -63,7 +67,12 @@
         (bloco :titulo "Bluetooth" :dado bluetooth :acao "~/.config/eww/scripts/bluetooth.sh toggle"))
       (box :spacing 8 :space-evenly true
         (bloco :titulo "Não perturbe" :dado nao-perturbe :acao "~/.config/eww/scripts/nao-perturbe.sh toggle")
-        (bloco :titulo "Modo escuro" :dado modo-escuro :acao "~/.config/hypr/scripts/tema.sh toggle")))
+        (bloco :titulo "Modo escuro" :dado modo-escuro :acao "~/.config/hypr/scripts/tema.sh toggle"))
+      ;; Perfil de energia
+      (box :class "energia" :space-evenly true
+        (perfil :nome "power-saver" :rotulo "ECONOMIA")
+        (perfil :nome "balanced" :rotulo "BALANCEADO")
+        (perfil :nome "performance" :rotulo "DESEMPENHO")))
 
     ;; Volume e brilho
     (box :class "secao deslizantes" :orientation "v" :spacing 20 :space-evenly false
@@ -103,6 +112,12 @@
       (label :class "bloco-titulo" :halign "start" :text titulo)
       (label :class "bloco-estado" :halign "start" :valign "end" :vexpand true
              :limit-width 18 :text {dado.estado}))))
+
+(defwidget perfil [nome rotulo]
+  (button :class "perfil ${nome} ${energia == nome ? 'ativo' : ''}"
+          :tooltip "Perfil de energia"
+          :onclick "powerprofilesctl set ${nome} && eww update energia=${nome}" :timeout "5s"
+    rotulo))
 
 ;; Saída de áudio: linha com a saída atual; clicar expande a lista numerada
 (defwidget saida []
