@@ -20,6 +20,15 @@ fechar() {
 
 eww ping >/dev/null 2>&1 || { eww daemon; sleep 0.5; }
 
+# Trava: um agenda.sh por vez. Dois toques seguidos (relógio + atalho, clique
+# duplo) disparavam dois `eww open` juntos e o painel ficava órfão na tela.
+# Vem depois do `eww daemon` para o daemon não herdar o fd 9 (e a trava).
+exec 9>"$dir/trava"
+case "${1:-toggle}" in
+    toggle) flock -n 9 || exit 0 ;;   # outro toggle em andamento: ignora o toque
+    *)      flock -w 6 9 || exit 1 ;;
+esac
+
 case "${1:-toggle}" in
     close) aberta && fechar; exit 0 ;;
     mes)
@@ -39,7 +48,11 @@ case "${1:-toggle}" in
         eww update notificacoes="$($s/notificacoes.sh listar)"
         calendario
         mon=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .model')   # o eww identifica pelo modelo
-        eww open agenda --screen "$mon" >/dev/null
+        # com tempo-limite: um open pendurado seguraria a trava para sempre
+        if ! timeout 5 eww open agenda --screen "$mon" >/dev/null; then
+            logger -t agenda.sh "eww open agenda não respondeu em 5 s"
+            fechar; exit 1
+        fi
         agora > "$dir/aberta"; touch "$dir/aberto"
         barra
         ;;
