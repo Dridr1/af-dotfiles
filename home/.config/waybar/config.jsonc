@@ -10,7 +10,7 @@
 
     "modules-left": ["custom/emblema", "hyprland/workspaces", "hyprland/window"],
     "modules-center": ["custom/relogio"],
-    "modules-right": ["mpris", "custom/divisor", "pulseaudio", "battery", "tray", "custom/tema", "custom/sessao"],
+    "modules-right": ["mpris", "custom/divisor", "pulseaudio", "battery", "tray", "custom/espelhar", "custom/cafe", "custom/tema", "custom/sessao"],
 
     // Emblema: abre o lançador de aplicativos
     // (o ícone vem do style.css; dois módulos "image" juntos deixam a barra invisível)
@@ -79,6 +79,27 @@
     "tray": {
         "icon-size": 16,
         "spacing": 8
+    },
+
+    // Espelhar: transmite a tela para a TV (Miracast/Chromecast); ícone vem de cores-*.css
+    "custom/espelhar": {
+        "exec": "~/.config/waybar/scripts/espelhar.sh",
+        "return-type": "json",
+        "interval": 3,
+        "signal": 10,
+        "on-click": "~/.config/waybar/scripts/espelhar.sh abrir",
+        "on-click-right": "~/.config/waybar/scripts/espelhar.sh parar",
+        "tooltip": false
+    },
+
+    // Café: impede escurecer, bloquear, desligar a tela e suspender (ícone vem de cores-*.css)
+    "custom/cafe": {
+        "exec": "~/.config/waybar/scripts/cafe.sh",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 9,
+        "on-click": "~/.config/waybar/scripts/cafe.sh toggle",
+        "tooltip": false
     },
 
     // Sol / lua: alterna tema claro e escuro (ícone vem de cores-*.css)

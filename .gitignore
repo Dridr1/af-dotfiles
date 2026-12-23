@@ -6,3 +6,6 @@ home/.config/mako/cores
 home/.config/eww/_cores.scss
 home/.config/gtk-4.0/cores.css
 home/.config/hypr/hyprpaper.conf
+
+# Backups gerados pelo HyprMon
+*.bak.*

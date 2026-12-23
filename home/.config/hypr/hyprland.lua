@@ -184,6 +184,15 @@ hl.config({
     },
 })
 
+-- Apps X11 desenham na resolução real em vez de serem ampliados (e borrados)
+-- pela escala 1.2 do notebook. Cada app ajusta o próprio tamanho; o FilmCraft
+-- recebe WINIT_X11_SCALE_FACTOR no .desktop em ~/.local/share/applications.
+hl.config({
+    xwayland = {
+        force_zero_scaling = true,
+    },
+})
+
 -- Movimento breve: 120–180 ms, cubic-bezier(.2,0,0,1), sem quique
 hl.curve("af",     { type = "bezier", points = { {0.2, 0}, {0, 1} } })
 hl.curve("linear", { type = "bezier", points = { {0, 0},   {1, 1} } })
@@ -265,7 +274,7 @@ hl.config({
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
 
         touchpad = {
-            natural_scroll = false,
+            natural_scroll = true,
         },
     },
 })
@@ -316,10 +325,53 @@ hl.bind(mainMod .. " + J",         hl.dsp.layout("togglesplit"), { description =
 hl.bind(mainMod .. " + K",         hl.dsp.layout("swapsplit"),   { description = "Trocar lados da divisão" })
 hl.bind(mainMod .. " + G",         hl.dsp.group.toggle(),        { description = "Alternar grupo de janelas" })
 
-hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }),  { description = "Foco à esquerda" })
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }), { description = "Foco à direita" })
-hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }),    { description = "Foco acima" })
-hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }),  { description = "Foco abaixo" })
+-- Foco direcional. O do Hyprland, partindo de uma janela lado a lado, ignora
+-- as flutuantes; quando ele não acha nada, cai na flutuante mais próxima
+-- naquela direção (mesma área de trabalho).
+local function foco(dir)
+    return function()
+        local antes = hl.get_active_window()
+        hl.dispatch(hl.dsp.focus({ direction = dir }))
+        local depois = hl.get_active_window()
+        if not antes or antes.floating or not antes.workspace
+            or (depois and depois.address ~= antes.address) then
+            return
+        end
+
+        local ax = antes.at.x + antes.size.x / 2
+        local ay = antes.at.y + antes.size.y / 2
+        local melhor, melhorDist
+        for _, w in ipairs(antes.workspace:get_windows()) do
+            if w.floating and w.visible and not w.hidden and w.address ~= antes.address then
+                local dx = (w.at.x + w.size.x / 2) - ax
+                local dy = (w.at.y + w.size.y / 2) - ay
+                local frente = (dir == "left" and -dx) or (dir == "right" and dx)
+                            or (dir == "up" and -dy) or dy
+                if frente > 0 then
+                    local dist = dx * dx + dy * dy
+                    if not melhorDist or dist < melhorDist then
+                        melhor, melhorDist = w, dist
+                    end
+                end
+            end
+        end
+        if melhor then
+            hl.dispatch(hl.dsp.focus({ window = "address:" .. melhor.address }))
+        end
+    end
+end
+
+hl.bind(mainMod .. " + left",  foco("left"),  { description = "Foco à esquerda" })
+hl.bind(mainMod .. " + right", foco("right"), { description = "Foco à direita" })
+hl.bind(mainMod .. " + up",    foco("up"),    { description = "Foco acima" })
+hl.bind(mainMod .. " + down",  foco("down"),  { description = "Foco abaixo" })
+
+-- Flutuante: encosta na borda da tela (cima + esquerda = canto superior
+-- esquerdo, etc.). Lado a lado: move a janela no layout.
+hl.bind(mainMod .. " + CTRL + left",  hl.dsp.window.move({ direction = "left" }),  { description = "Mover janela para a esquerda" })
+hl.bind(mainMod .. " + CTRL + right", hl.dsp.window.move({ direction = "right" }), { description = "Mover janela para a direita" })
+hl.bind(mainMod .. " + CTRL + up",    hl.dsp.window.move({ direction = "up" }),    { description = "Mover janela para cima" })
+hl.bind(mainMod .. " + CTRL + down",  hl.dsp.window.move({ direction = "down" }),  { description = "Mover janela para baixo" })
 
 hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.resize({ x = 100,  y = 0,    relative = true }), { repeating = true, description = "Aumentar largura" })
 hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.resize({ x = -100, y = 0,    relative = true }), { repeating = true, description = "Reduzir largura" })
@@ -353,6 +405,8 @@ hl.bind(mainMod .. " + CTRL + C", hl.dsp.exec_cmd("~/.config/eww/scripts/agenda.
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(scripts .. "/tema.sh toggle"), { description = "Alternar tema claro / escuro" })
 hl.bind(mainMod .. " + CTRL + W",  hl.dsp.exec_cmd("~/.config/eww/scripts/papeis.sh"), { description = "Seletor de wallpaper" })
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(scripts .. "/wallpaper.sh aleatorio"), { description = "Sortear wallpaper" })
+hl.bind(mainMod .. " + P",         hl.dsp.exec_cmd("~/.config/waybar/scripts/espelhar.sh abrir"), { description = "Espelhar a tela na TV (Miracast / Chromecast)" })
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("~/.config/waybar/scripts/espelhar.sh parar"), { description = "Parar de espelhar a tela" })
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd("loginctl lock-session"), { description = "Bloquear a tela" })
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("pkill -x waybar; waybar"), { description = "Recarregar a barra" })
 hl.bind(mainMod .. " + CTRL + B",  hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"),   { description = "Mostrar/ocultar a barra" })
@@ -425,6 +479,16 @@ hl.window_rule({
 -- })
 -- overlayLayerRule:set_enabled(false)
 
+-- Espelhar a tela: janela pequena, flutuante e centralizada
+hl.window_rule({
+    name   = "espelhar-flutuante",
+    match  = { class = "^org\\.gnome\\.NetworkDisplays$" },
+
+    float  = true,
+    size   = "480 560",
+    center = true,
+})
+
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",
@@ -433,3 +497,6 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+-- hyprmon: managed monitor profile include
+require("hyprmon")

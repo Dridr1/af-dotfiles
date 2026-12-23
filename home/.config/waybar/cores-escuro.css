@@ -17,3 +17,7 @@
 
 #custom-emblema { background-image: url("/home/adrianof/.local/share/af-identidade/marca/emblema-papel-64.png"); }
 #custom-tema    { background-image: url("/home/adrianof/.local/share/af-identidade/icones/claro-papel-64.png"); }
+#custom-espelhar        { background-image: url("/home/adrianof/.local/share/af-identidade/icones/espelhar-papel-64.png"); }
+#custom-espelhar.ligado { background-image: url("/home/adrianof/.local/share/af-identidade/icones/espelhar-carvao-64.png"); }
+#custom-cafe        { background-image: url("/home/adrianof/.local/share/af-identidade/icones/cafe-papel-64.png"); }
+#custom-cafe.ligado { background-image: url("/home/adrianof/.local/share/af-identidade/icones/cafe-quente-carvao-64.png"); }
